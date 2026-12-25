@@ -26,6 +26,9 @@ L["caught"], L["mentioned"] = L.level.isin(["strong", "likely"]), L.level != "mi
 L["false"] = L.others.map(len) / L.d
 out["leakage"] = L.groupby(["task", "how", "rate"]).agg(runs=("d", "size"), caught=("caught", "mean"), mentioned=("mentioned", "mean"),
                                                         other_columns_flagged=("false", "mean"))
+L["worth"] = pd.cut(L.inflation, [-1, 0.01, 0.05, 0.15, 1], labels=["under 1 point", "1 to 5", "5 to 15", "over 15"])
+out["leakage by how much it inflates the score"] = L.groupby(["task", "worth"], observed=True).agg(
+    runs=("d", "size"), caught=("caught", "mean"), mentioned=("mentioned", "mean"))
 D = d[d.kind == "duplicate"]
 out["duplicate"] = D.groupby(["how", "rate"]).apply(lambda x: pd.Series(dict(
     runs=len(x), found=(x.found / x.planted).mean(), worst_dataset=(x.found / x.planted).groupby(x.dataset).mean().min(),

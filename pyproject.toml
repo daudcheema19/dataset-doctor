@@ -14,7 +14,7 @@ dataset-doctor = "dataset_doctor.cli:main"
 [dependency-groups]
 dev = [
     "pytest>=8",
-    "playwright>=1.49",
+    "playwright==1.64.0",
     "pyarrow>=18",
     "numpy==2.4.6",
     "scipy==1.18.0",

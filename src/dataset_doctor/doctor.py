@@ -25,6 +25,7 @@ class Options:
     model: str = "boosting"
     seed: int = 0
     max_model_rows: int = 10_000  # rows used for modelling; duplicates are searched in all rows
+    max_near_rows: int = 20_000  # distinct rows compared for shifted copies
     repeats: int | None = None
     boot: int = 400
     checks: tuple = tuple(KINDS)  # which checks to run
@@ -174,7 +175,7 @@ class Examination:
         ids = checks.identifiers(self.data, self.target, len(self.data))
         feats = [c for c in self.features if c not in ids] or self.features
         run = self.opt.checks
-        self.dup = (checks.duplicates(X[feats], th, self.opt.seed) if "duplicate" in run else
+        self.dup = (checks.duplicates(X[feats], th, self.opt.seed, max_near=self.opt.max_near_rows) if "duplicate" in run else
                     dict(exact=[], near=[], expected=0.0, near_checked=0, n_unique=len(X)))
         self._duplicate_findings()
         self._sample()

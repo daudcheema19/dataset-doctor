@@ -19,7 +19,8 @@ from .modeling import explained, make_folds, metric, oof, strata_of
 class Thresholds:
     """Tuned on the TUNE datasets only (experiments/tune.py), then frozen."""
 
-    leak_copy: float = 0.90  # one column explains this share of the target: strong
+    leak_copy: float = 0.97  # one column explains this share of the target: strong, whatever the others do
+    leak_high: float = 0.90  # strong if it also beats the others
     leak_min: float = 0.30  # below this a column is never flagged for beating the rest
     leak_margin: float = 0.05  # how much better than all other columns together
     dup_q: float = 0.01  # false discovery rate against coincidence, exact and near
@@ -138,16 +139,17 @@ def leakage(X, y, names, categorical, levels, n_classes, th: Thresholds, seed=0)
         beats = alone[weakest] > max(r_exp, 0) + th.leak_margin and solo[weakest] > r_met + 0.2 * th.leak_margin
         if beats:
             for j in top[:k]:
-                flagged[j] = (r_exp, r_met)
+                flagged.setdefault(j, (r_exp, r_met, k))
     out = []
     for j in top:
-        copy = alone[j] >= th.leak_copy
-        if not copy and j not in flagged:
+        if alone[j] < th.leak_high and j not in flagged:
             continue
-        r_exp, r_met = flagged.get(j) or rest_seen[top.index(j) + 1]
+        r_exp, r_met, size = flagged.get(j) or (*rest_seen[top.index(j) + 1], 0)
         gap = alone[j] - max(r_exp, 0)
-        # A near-copy that the other columns can also reproduce is more likely an easy problem than a leak.
-        level = "strong" if copy and j in flagged else "likely" if j in flagged and gap >= 3 * th.leak_margin else "possible"
+        # Three or more columns that each beat the rest are more likely one legitimate strong signal than several leaks.
+        few = size in (1, 2)
+        level = ("strong" if alone[j] >= th.leak_copy or (few and alone[j] >= th.leak_high) else
+                 "likely" if few and gap >= 3 * th.leak_margin else "possible")
         blank = np.isnan(X[:, j]).astype(float)
         blank_share = 0.0
         if 0 < blank.mean() < 1:
@@ -237,6 +239,11 @@ def _log_chance(C, data, rng):
             pair = pd.factorize(C[:, j].astype(np.int64) * 16 + b)[0]
             cp, cb = np.bincount(pair)[pair] - 1, np.bincount(b)[b] - 1
             pj = np.maximum((cp + 2 * pj) / (cb + 2), 1e-12)
+            # Then the parent's exact value, which matters when one column is computed from another.
+            v = C[:, parent[j]]
+            pair = pd.factorize(C[:, j].astype(np.int64) * (v.max() + 1) + v)[0]
+            cp, cv = np.bincount(pair)[pair] - 1, np.bincount(v)[v] - 1
+            pj = np.maximum((cp + 2 * pj) / (cv + 2), 1e-12)
         L[:, j] = np.log(pj)
     return L
 
@@ -310,11 +317,9 @@ def duplicates(data: pd.DataFrame, th: Thresholds, seed=0, near=True, max_near=2
         Z = U[num].iloc[pick]
         sd = Z.std().replace(0, 1).fillna(1)
         Z = ((Z - Z.median()) / sd).clip(-8, 8).fillna(0).to_numpy()
-        cats = [c for c in U.columns if c not in num]
-        if cats:
-            K = Cu[pick][:, [U.columns.get_loc(c) for c in cats]]
-            same_h = pd.factorize(K @ rng.integers(1, 2**40, K.shape[1]))[0]
-            Z = np.c_[Z, 50.0 * same_h]  # only rows with equal categories can be close
+        cats = [U.columns.get_loc(c) for c in U.columns if c not in num]
+        K = Cu[pick][:, cats]
+        cat_chance = np.exp(L[pick][:, cats].sum(1)) if cats else np.ones(len(pick))
         k = 6
         D, I = NearestNeighbors(n_neighbors=k + 1).fit(Z).kneighbors(Z)
         rows = np.arange(len(Z))
@@ -323,7 +328,7 @@ def duplicates(data: pd.DataFrame, th: Thresholds, seed=0, near=True, max_near=2
         mask = np.ones_like(D, bool)
         mask[rows, self_col] = False
         D, I = D[mask].reshape(len(Z), k), I[mask].reshape(len(Z), k)
-        good = (D[:, 1] > 0) & (D[:, -1] < 40)
+        good = D[:, 1] > 0
         if good.sum() >= 50:
             lr = np.log(D[good][:, -1:] / np.maximum(D[good][:, 1:-1], 1e-300)).mean(1)
             # E[log(d_k / d_j)] = (1/dim) * sum_{i=j}^{k-1} 1/i, averaged over j = 2..k-1
@@ -331,7 +336,8 @@ def duplicates(data: pd.DataFrame, th: Thresholds, seed=0, near=True, max_near=2
             dim = float(np.clip(c / max(lr.mean(), 1e-9), 1, 100))
             ratio = np.where(good, D[:, 0] / np.maximum(D[:, -1], 1e-300), 1.0)
             pv = -np.expm1((k - 1) * np.log1p(-np.minimum(ratio**dim, 1 - 1e-16)))
-            close = np.abs(Z - Z[I[:, 0]]).max(1) < 0.25
+            pv = pv * cat_chance  # the other columns have to match exactly as well
+            close = (np.abs(Z - Z[I[:, 0]]).max(1) < 0.25) & (K == K[I[:, 0]]).all(1)
             for i in np.flatnonzero(good & close & (pv < th.dup_q)):
                 ea.append(pick[i]), eb.append(pick[I[i, 0]]), ep.append(pv[i]), why.append(("shift", None))
     if ea:

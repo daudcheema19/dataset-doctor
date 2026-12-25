@@ -10,7 +10,8 @@ import numpy as np
 import pandas as pd
 
 import plant
-from dataset_doctor import examine
+from dataset_doctor import examine, from_frame
+from dataset_doctor.modeling import Encoded, make_folds, metric, oof, strata_of
 from datasets import REPORT, TUNE
 
 ROWS = 2000
@@ -54,6 +55,15 @@ def run(group, name, seed, kind, how, rate):
         df = (plant.leak if how == "noisy copy" else plant.leak_blank)(df, t, task, rate, rng)
         e = examine(df, t, task=task, seed=seed, checks=("leakage",))
         got = {f.columns[0]: f.level for f in e.findings if f.kind == "leakage"}
+        # How much the leak is worth: the change in out-of-fold score when the model may use it.
+        y = pd.factorize(df[t], sort=True)[0] if task == "classification" else df[t].to_numpy(float)
+        K = int(y.max()) + 1 if task == "classification" else 0
+        E, fold = Encoded(from_frame(df.drop(columns=t)).data), make_folds(strata_of(y, K), 5, seed)
+        c = np.array([x != "planted_leak" for x in E.columns])
+        m = "accuracy" if K else "r2"
+        got_in = metric(m, y, oof(E.X, y, E.categorical, E.levels, K, fold))
+        got_out = metric(m, y, oof(E.X[:, c], y, E.categorical[c], E.levels[c], K, fold))
+        out.update(inflation=got_in - got_out, honest=got_out)
         out.update(level=got.pop("planted_leak", "missed"), others=[c for c, lv in got.items() if lv != "possible"])
     elif kind == "duplicate":
         base = {tuple(f.rows) for f in flagged(examine(df, t, task=task, seed=seed, checks=("duplicate",)), "duplicate")}
