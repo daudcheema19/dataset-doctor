@@ -27,6 +27,7 @@ class Options:
     max_model_rows: int = 10_000  # rows used for modelling; duplicates are searched in all rows
     repeats: int | None = None
     boot: int = 400
+    checks: tuple = tuple(KINDS)  # which checks to run
     thresholds: Thresholds = field(default_factory=Thresholds)
 
 
@@ -172,7 +173,9 @@ class Examination:
         self.say("Looking for duplicate rows", 0.05)
         ids = checks.identifiers(self.data, self.target, len(self.data))
         feats = [c for c in self.features if c not in ids] or self.features
-        self.dup = checks.duplicates(X[feats], th, self.opt.seed)
+        run = self.opt.checks
+        self.dup = (checks.duplicates(X[feats], th, self.opt.seed) if "duplicate" in run else
+                    dict(exact=[], near=[], expected=0.0, near_checked=0, n_unique=len(X)))
         self._duplicate_findings()
         self._sample()
         s = self.sample
@@ -193,17 +196,19 @@ class Examination:
             cap = np.sort(np.random.default_rng(self.opt.seed).choice(cap, 5000, replace=False))
         E = self.enc
         leaks, self.alone, parts = [], {}, None
-        if len(j_ok):
+        if len(j_ok) and "leakage" in run:
             leaks, self.alone, parts = checks.leakage(E.X[np.ix_(cap, j_ok)], self.ys[cap], [self.features[j] for j in j_ok],
                                                       E.categorical[j_ok], E.levels[j_ok], self.K, th, self.opt.seed)
-        self._leak_findings(ids, leaks, parts)
+        self._leak_findings(ids if "leakage" in run else {}, leaks, parts)
 
         self.drift = None
-        if self.has_test:
+        if self.has_test and "drift" in run:
             self.say("Comparing the training and test files", 0.3)
             self.drift = checks.drift(E.X, self.test_s, self.features, E.categorical, E.levels, th, self.opt.seed)
             self._drift_findings()
 
+        if "label" not in run:
+            return
         self.say("Looking for labels the data disagrees with", 0.4)
         fixed = {f.id for f in F if f.default}
         self._label_findings(fixed)
@@ -327,17 +332,15 @@ class Examination:
 
     def _label_findings(self, fixed):
         spec = self._spec(fixed)
-        if self.has_test:
-            # Test rows are never judged by a model that was tuned to them; only training labels are examined.
-            E, keep = self.enc, spec["keep"] & ~self.test_s
-            fold = make_folds(strata_of(self.ys, self.K), 5, self.opt.seed)
-            P = oof(E.X[:, spec["cols"]], self.ys, E.categorical[spec["cols"]], E.levels[spec["cols"]], self.K, fold,
-                    self.opt.model, self.opt.seed, keep=keep)
-        else:
-            P = np.mean([self._predict(spec, r) for r in range(self.repeats)], axis=0)
+        # With a test file, only training labels are examined.
+        self.label_cols = spec["cols"]
+        fold = make_folds(strata_of(self.ys, self.K), 5, self.opt.seed + 50)
+        P = self._label_model(fold, spec["keep"] & ~self.test_s)
         self.label_P = P
+        self.label_level = {}
         for i, level, strength, sug in checks.label_errors(self.ys, P, self.K, self.opt.thresholds):
             row = int(self.sample[i])
+            self.label_level[i] = level
             if self.K:
                 p = P[i]
                 title = f"Row {self.row_numbers[row]:,}: labelled {self.classes[self.ys[i]]}, looks like {self.classes[sug]}"
@@ -352,6 +355,44 @@ class Examination:
             self.findings.append(Finding(f"Y:{row}", "label", "label", level, title, why, rows=[row],
                                          default=level == "likely", strength=strength,
                                          extra=dict(given=self._label(self.ys[i]), suggested=sug_out)))
+
+    def _label_model(self, fold, keep, train_ok=None):
+        """Average of three different kinds of model: fewer hard rows are mistaken for errors (experiments/tune_labels.py)."""
+        E, c = self.enc, self.label_cols
+        return np.mean([oof(E.X[:, c], self.ys, E.categorical[c], E.levels[c], self.K, fold, m, self.opt.seed, keep=keep,
+                            train_ok=train_ok) for m in MODELS], axis=0)
+
+    def _suspects_without(self, r):
+        """For each fold f of repeat r: rows still suspect to models that never saw f, as {f: {row: level}}.
+
+        Suspects found with the help of fold f's labels would make training agree with the very labels it is scored
+        on, which inflates the score (experiments/label_bias.py). One model per pair of folds covers every case.
+        """
+        key = ("nested", r)
+        if key not in self._cache:
+            fold, everyone = self.folds[r], self._keep(self.defaults())
+            P = {}
+            for f in range(5):
+                for g in range(f):
+                    both = np.where((fold == f) | (fold == g), 0, 1)
+                    P[f, g] = P[g, f] = self._label_model_once(both, everyone)
+            out = {}
+            for f in range(5):
+                Q = np.full((len(self.ys), self.K) if self.K else len(self.ys), np.nan)
+                for g in range(5):
+                    if g != f:
+                        Q[fold == g] = P[f, g][fold == g]
+                out[f] = {i: lv for i, lv, _, _ in checks.label_errors(self.ys, Q, self.K, self.opt.thresholds)}
+            self._cache[key] = out
+        return self._cache[key]
+
+    def _label_model_once(self, both, keep):
+        E, c = self.enc, self.label_cols
+        te, tr = keep & (both == 0), keep & (both == 1)
+        P = np.full((len(self.ys), self.K) if self.K else len(self.ys), np.nan)
+        P[te] = np.mean([fit_predict(E.X[np.ix_(tr, c)], self.ys[tr], E.X[np.ix_(te, c)], E.categorical[c], E.levels[c],
+                                     self.K, m, self.opt.seed) for m in MODELS], axis=0)
+        return P
 
     def _label(self, v):
         return self.classes[v] if self.K else float(v)
@@ -384,7 +425,18 @@ class Examination:
                 P = np.full((len(self.ys), self.K) if self.K else len(self.ys), np.nan)
                 P[te] = fit_predict(X[tr], self.ys[tr], X[te], cat, lev, self.K, self.opt.model, seed)
             else:
-                P = oof(X, self.ys, cat, lev, self.K, self.folds[r], self.opt.model, seed, keep=keep, train_ok=ok)
+                fold = self.folds[r]
+                if ok.all():
+                    P = oof(X, self.ys, cat, lev, self.K, fold, self.opt.model, seed, keep=keep)
+                else:
+                    P = np.full((len(self.ys), self.K) if self.K else len(self.ys), np.nan)
+                    suspects = self._suspects_without(r)
+                    for f in range(5):
+                        te, tr = keep & (fold == f), keep & (fold != f)
+                        for i in np.flatnonzero(~ok & tr):
+                            now = suspects[f].get(i)
+                            tr[i] = not (now == "likely" or now == self.label_level[i])
+                        P[te] = fit_predict(X[tr], self.ys[tr], X[te], cat, lev, self.K, self.opt.model, seed)
             if len(self._cache) > 200:
                 self._cache.clear()
             self._cache[key] = P

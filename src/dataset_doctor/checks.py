@@ -24,8 +24,8 @@ class Thresholds:
     leak_margin: float = 0.05  # how much better than all other columns together
     dup_q: float = 0.01  # false discovery rate against coincidence, exact and near
     dup_safety: float = 3.0  # multiply expected coincidences by this
-    label_margin: float = 0.50  # predicted probability gap: likely
-    label_margin_low: float = 0.30  # possible
+    label_margin: float = 0.70  # predicted probability gap: likely
+    label_margin_low: float = 0.40  # possible
     label_z: float = 6.0  # regression residual in robust spreads: likely
     label_z_low: float = 4.5
     drift_auc: float = 0.60  # one column separates train from test this well

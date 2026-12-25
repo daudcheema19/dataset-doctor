@@ -20,6 +20,8 @@ dev = [
     "scipy==1.18.0",
     "scikit-learn==1.8.0",
     "pandas==3.0.2",
+    "pytest-xdist>=3.9.0",
+    "xlrd>=2.0.2",
 ]
 
 [build-system]
@@ -32,4 +34,4 @@ packages = ["src/dataset_doctor"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["browser: drives the demo in a real browser (needs scripts/build_demo.py first)"]
-addopts = "-m 'not browser'"
+addopts = "-m 'not browser' -n 3"
