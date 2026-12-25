@@ -1,0 +1,424 @@
+{
+ "name": "wine-quality-red",
+ "summary": {
+  "rows": 1599,
+  "train_rows": 1599,
+  "test_rows": 0,
+  "features": 11,
+  "task": "regression",
+  "model": "boosted trees",
+  "metric": "r2",
+  "repeats": 3,
+  "modelled_rows": 1599,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 248,
+   "label": 14,
+   "drift": 0
+  },
+  "extra_copies": 240,
+  "expected_copies": 0.0,
+  "likely_label": 11,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 268,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.4456148501991759,
+   "low": 0.39087409474735335,
+   "high": 0.4929067008458664
+  },
+  "fixed": {
+   "value": 0.33991261966023184,
+   "low": 0.28520255534943434,
+   "high": 0.38957959976058604
+  },
+  "change": {
+   "value": -0.10570223053894406,
+   "low": -0.14169329408929032,
+   "high": -0.06991337168336861
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.1154187268479483,
+    "low": -0.14984667905777987,
+    "high": -0.08155676014642586
+   },
+   "label": {
+    "value": 0.00971649630900423,
+    "low": -0.004003285666604101,
+    "high": 0.022023758673492943
+   }
+  },
+  "baseline": 4.440892098500626e-16,
+  "baseline_fixed": 6.439293542825908e-15,
+  "accepted": 259,
+  "n_scored": 1599,
+  "n_scored_fixed": 1331,
+  "n_features": 11,
+  "n_features_fixed": 11,
+  "share_real": 0.7627946409512507,
+  "cv_on_train": null,
+  "label_ceiling": 0.3535043393891015
+ },
+ "reviewed": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.4456148501991759,
+   "low": 0.39087409474735335,
+   "high": 0.4929067008458664
+  },
+  "fixed": {
+   "value": 0.3287021039930906,
+   "low": 0.2690527685824437,
+   "high": 0.38184606205611693
+  },
+  "change": {
+   "value": -0.11691274620608533,
+   "low": -0.15078173226382593,
+   "high": -0.08188798817238697
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.11691274620608533,
+    "low": -0.15078173226382593,
+    "high": -0.08188798817238697
+   }
+  },
+  "baseline": 4.440892098500626e-16,
+  "baseline_fixed": 6.439293542825908e-15,
+  "accepted": 248,
+  "n_scored": 1599,
+  "n_scored_fixed": 1331,
+  "n_features": 11,
+  "n_features_fixed": 11,
+  "share_real": 0.737637230550474,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Identical chemistry always comes with an identical rating, far beyond chance.",
+ "alone": {
+  "duplicate": {
+   "value": -0.11691274620608533,
+   "low": -0.15078173226382593,
+   "high": -0.08188798817238697
+  },
+  "label": {
+   "value": 0.008222476950867197,
+   "low": -0.011218941886158556,
+   "high": 0.02990869404554134
+  }
+ },
+ "groups": {
+  "duplicate/exact/strong": {
+   "findings": 220,
+   "rows": 460,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      10,
+      12
+     ]
+    },
+    {
+     "id": "D:2",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      23,
+      28
+     ]
+    },
+    {
+     "id": "D:3",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      40,
+      41
+     ]
+    },
+    {
+     "id": "D:4",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      65,
+      66
+     ]
+    },
+    {
+     "id": "D:5",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      76,
+      77
+     ]
+    },
+    {
+     "id": "D:6",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      87,
+      92
+     ]
+    },
+    {
+     "id": "D:7",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      88,
+      94
+     ]
+    }
+   ]
+  },
+  "duplicate/near/likely": {
+   "findings": 28,
+   "rows": 56,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million. Their targets differ.",
+     "rows": [
+      87,
+      93
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      127,
+      128
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      155,
+      156
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      164,
+      165
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 8,009.",
+     "rows": [
+      189,
+      190
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 6,244. Their targets differ.",
+     "rows": [
+      199,
+      391
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 3,798. Their targets differ.",
+     "rows": [
+      204,
+      205
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 252,375.",
+     "rows": [
+      308,
+      309
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:alcohol",
+     "title": "alcohol is one of the strongest columns",
+     "why": "On its own it explains 21% of the variation in the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:sulphates",
+     "title": "sulphates is one of the strongest columns",
+     "why": "On its own it explains 12% of the variation in the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:volatile acidity",
+     "title": "volatile acidity is one of the strongest columns",
+     "why": "On its own it explains 11% of the variation in the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 11,
+   "rows": 11,
+   "examples": [
+    {
+     "id": "Y:1469",
+     "title": "Row 1,470: quality is 3, expected about 5.141",
+     "why": "The miss is 7.1 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      1470
+     ]
+    },
+    {
+     "id": "Y:7",
+     "title": "Row 8: quality is 7, expected about 4.898",
+     "why": "The miss is 7.0 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      8
+     ]
+    },
+    {
+     "id": "Y:1374",
+     "title": "Row 1,375: quality is 3, expected about 5.045",
+     "why": "The miss is 6.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      1375
+     ]
+    },
+    {
+     "id": "Y:1505",
+     "title": "Row 1,506: quality is 3, expected about 5.039",
+     "why": "The miss is 6.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      1506
+     ]
+    },
+    {
+     "id": "Y:638",
+     "title": "Row 639: quality is 7, expected about 5.025",
+     "why": "The miss is 6.6 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      639
+     ]
+    },
+    {
+     "id": "Y:1124",
+     "title": "Row 1,125: quality is 4, expected about 5.936",
+     "why": "The miss is 6.4 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      1125
+     ]
+    },
+    {
+     "id": "Y:1235",
+     "title": "Row 1,236: quality is 4, expected about 5.935",
+     "why": "The miss is 6.4 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      1236
+     ]
+    },
+    {
+     "id": "Y:440",
+     "title": "Row 441: quality is 8, expected about 6.085",
+     "why": "The miss is 6.4 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      441
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 3,
+   "rows": 3,
+   "examples": [
+    {
+     "id": "Y:459",
+     "title": "Row 460: quality is 3, expected about 5.237",
+     "why": "The miss is 5.9 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      460
+     ]
+    },
+    {
+     "id": "Y:1276",
+     "title": "Row 1,277: quality is 4, expected about 6.247",
+     "why": "The miss is 5.4 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      1277
+     ]
+    },
+    {
+     "id": "Y:832",
+     "title": "Row 833: quality is 3, expected about 5.315",
+     "why": "The miss is 4.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      833
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "alcohol",
+   0.2143891403882301
+  ],
+  [
+   "sulphates",
+   0.11908074250570255
+  ],
+  [
+   "volatile acidity",
+   0.1127007048689066
+  ],
+  [
+   "citric acid",
+   0.024538798281237062
+  ],
+  [
+   "chlorides",
+   -0.007620299247222517
+  ]
+ ]
+}

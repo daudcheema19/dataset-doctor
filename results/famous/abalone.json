@@ -1,0 +1,326 @@
+{
+ "name": "abalone",
+ "summary": {
+  "rows": 4177,
+  "train_rows": 4177,
+  "test_rows": 0,
+  "features": 8,
+  "task": "regression",
+  "model": "boosted trees",
+  "metric": "r2",
+  "repeats": 2,
+  "modelled_rows": 4177,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 2,
+   "label": 27,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 8,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 2,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.5380507048613485,
+   "low": 0.5135864503975046,
+   "high": 0.5671646429819062
+  },
+  "fixed": {
+   "value": 0.5382838003192606,
+   "low": 0.5127183749825293,
+   "high": 0.5666315512292348
+  },
+  "change": {
+   "value": 0.0002330954579120581,
+   "low": -0.00654263732230661,
+   "high": 0.007334708908191749
+  },
+  "contributions": {
+   "duplicate": {
+    "value": 0.0013496600694090644,
+    "low": -0.002403467216675621,
+    "high": 0.0061968406568590415
+   },
+   "label": {
+    "value": -0.0011165646114970063,
+    "low": -0.005443717060980818,
+    "high": 0.0033092711285188287
+   }
+  },
+  "baseline": 1.3322676295501878e-15,
+  "baseline_fixed": -1.7763568394002505e-15,
+  "accepted": 10,
+  "n_scored": 4177,
+  "n_scored_fixed": 4175,
+  "n_features": 8,
+  "n_features_fixed": 8,
+  "share_real": 1.000433222103064,
+  "cv_on_train": null,
+  "label_ceiling": 0.5464722987368882
+ },
+ "reviewed": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.5380507048613485,
+   "low": 0.5104061918498887,
+   "high": 0.5650907099462832
+  },
+  "fixed": {
+   "value": 0.5380507048613485,
+   "low": 0.5104061918498887,
+   "high": 0.5650907099462832
+  },
+  "change": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "contributions": {},
+  "baseline": 1.3322676295501878e-15,
+  "baseline_fixed": 1.3322676295501878e-15,
+  "accepted": 0,
+  "n_scored": 4177,
+  "n_scored_fixed": 4177,
+  "n_features": 8,
+  "n_features_fixed": 8,
+  "share_real": 1.0,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Two pairs of similar animals.",
+ "alone": {
+  "duplicate": {
+   "value": -0.0011455895312046938,
+   "low": -0.006629762349696292,
+   "high": 0.0052609352395048695
+  },
+  "label": {
+   "value": -0.0036118142121107644,
+   "low": -0.009348533310636365,
+   "high": 0.0020842175983950212
+  }
+ },
+ "groups": {
+  "duplicate/near/likely": {
+   "findings": 2,
+   "rows": 4,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million. Their targets differ.",
+     "rows": [
+      721,
+      1988
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million. Their targets differ.",
+     "rows": [
+      1430,
+      3900
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:shell_weight",
+     "title": "shell_weight is one of the strongest columns",
+     "why": "On its own it explains 41% of the variation in the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:height",
+     "title": "height is one of the strongest columns",
+     "why": "On its own it explains 36% of the variation in the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:diameter",
+     "title": "diameter is one of the strongest columns",
+     "why": "On its own it explains 33% of the variation in the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 8,
+   "rows": 8,
+   "examples": [
+    {
+     "id": "Y:483",
+     "title": "Row 484: rings is 19, expected about 10.55",
+     "why": "The miss is 8.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      484
+     ]
+    },
+    {
+     "id": "Y:664",
+     "title": "Row 665: rings is 19, expected about 10.55",
+     "why": "The miss is 8.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      665
+     ]
+    },
+    {
+     "id": "Y:613",
+     "title": "Row 614: rings is 18, expected about 9.641",
+     "why": "The miss is 7.9 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      614
+     ]
+    },
+    {
+     "id": "Y:449",
+     "title": "Row 450: rings is 18, expected about 10.59",
+     "why": "The miss is 7.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      450
+     ]
+    },
+    {
+     "id": "Y:437",
+     "title": "Row 438: rings is 14, expected about 7.434",
+     "why": "The miss is 7.1 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      438
+     ]
+    },
+    {
+     "id": "Y:673",
+     "title": "Row 674: rings is 21, expected about 9.908",
+     "why": "The miss is 7.0 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      674
+     ]
+    },
+    {
+     "id": "Y:246",
+     "title": "Row 247: rings is 13, expected about 6.352",
+     "why": "The miss is 6.6 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      247
+     ]
+    },
+    {
+     "id": "Y:570",
+     "title": "Row 571: rings is 16, expected about 8.014",
+     "why": "The miss is 6.1 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      571
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 19,
+   "rows": 19,
+   "examples": [
+    {
+     "id": "Y:624",
+     "title": "Row 625: rings is 15, expected about 8.217",
+     "why": "The miss is 5.6 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      625
+     ]
+    },
+    {
+     "id": "Y:3342",
+     "title": "Row 3,343: rings is 14, expected about 8.633",
+     "why": "The miss is 5.5 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      3343
+     ]
+    },
+    {
+     "id": "Y:3288",
+     "title": "Row 3,289: rings is 15, expected about 9.572",
+     "why": "The miss is 5.4 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      3289
+     ]
+    },
+    {
+     "id": "Y:3322",
+     "title": "Row 3,323: rings is 15, expected about 9.4",
+     "why": "The miss is 5.4 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      3323
+     ]
+    },
+    {
+     "id": "Y:592",
+     "title": "Row 593: rings is 18, expected about 10.03",
+     "why": "The miss is 5.3 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      593
+     ]
+    },
+    {
+     "id": "Y:2305",
+     "title": "Row 2,306: rings is 23, expected about 11.45",
+     "why": "The miss is 5.3 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      2306
+     ]
+    },
+    {
+     "id": "Y:530",
+     "title": "Row 531: rings is 20, expected about 10.87",
+     "why": "The miss is 5.3 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      531
+     ]
+    },
+    {
+     "id": "Y:729",
+     "title": "Row 730: rings is 15, expected about 9.579",
+     "why": "The miss is 5.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      730
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "shell_weight",
+   0.407603691792497
+  ],
+  [
+   "height",
+   0.36473323294053883
+  ],
+  [
+   "diameter",
+   0.326616156514449
+  ],
+  [
+   "whole_weight",
+   0.32433351966295954
+  ],
+  [
+   "length",
+   0.302552701476569
+  ]
+ ]
+}

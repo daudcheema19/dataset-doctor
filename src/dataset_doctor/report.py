@@ -16,7 +16,7 @@ def fmt(v, metric):
         return "n/a"
     if metric in ("accuracy", "balanced_accuracy"):
         return f"{100 * v:.1f}%"
-    return f"{v:.3f}" if metric in ("auc", "r2") else f"{v:,.4g}"
+    return f"{v + 0.0 if abs(v) >= 5e-4 else 0:.3f}" if metric in ("auc", "r2") else f"{v:,.4g}"
 
 
 def fmt_change(v, metric):

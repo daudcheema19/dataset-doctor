@@ -1,0 +1,359 @@
+{
+ "name": "breast-cancer-wisconsin-original",
+ "summary": {
+  "rows": 699,
+  "train_rows": 699,
+  "test_rows": 0,
+  "features": 10,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 5,
+  "modelled_rows": 699,
+  "counts": {
+   "leakage": 1,
+   "duplicate": 48,
+   "label": 5,
+   "drift": 0
+  },
+  "extra_copies": 236,
+  "expected_copies": 48.9,
+  "likely_label": 5,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 1,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9628040194511414,
+   "low": 0.9470653638243676,
+   "high": 0.9786056965589524
+  },
+  "fixed": {
+   "value": 0.9636103510856628,
+   "low": 0.9498567581176758,
+   "high": 0.9785458385944367
+  },
+  "change": {
+   "value": 0.0008063316345214844,
+   "low": -0.011462187767028809,
+   "high": 0.012927690148353547
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.002099225918451945,
+    "low": -0.008820143838723501,
+    "high": 0.004074499011039717
+   },
+   "duplicate": {
+    "value": -5.612770716349302e-06,
+    "low": -0.0022031317154566445,
+    "high": 0.002865324666102727
+   },
+   "label": {
+    "value": 0.0029111703236897784,
+    "low": -0.005009550352891285,
+    "high": 0.010975610464811323
+   }
+  },
+  "baseline": 0.6552217602729797,
+  "baseline_fixed": 0.6561604584527221,
+  "accepted": 7,
+  "n_scored": 699,
+  "n_scored_fixed": 698,
+  "n_features": 10,
+  "n_features_fixed": 9,
+  "share_real": 0.9995696548117745,
+  "cv_on_train": null,
+  "label_ceiling": 0.9707736389684813
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9628040194511414,
+   "low": 0.9470653638243676,
+   "high": 0.9786056965589524
+  },
+  "fixed": {
+   "value": 0.9587392807006836,
+   "low": 0.9426934123039246,
+   "high": 0.9742120504379272
+  },
+  "change": {
+   "value": -0.004064738750457764,
+   "low": -0.015782390534877778,
+   "high": 0.011385361850261686
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.0048675537109375,
+    "low": -0.016430938243865968,
+    "high": 0.007161311060190201
+   },
+   "duplicate": {
+    "value": 0.0008028149604797363,
+    "low": -0.002196389436721802,
+    "high": 0.0048766635358333576
+   }
+  },
+  "baseline": 0.6552217602729797,
+  "baseline_fixed": 0.6561604584527221,
+  "accepted": 2,
+  "n_scored": 699,
+  "n_scored_fixed": 698,
+  "n_features": 10,
+  "n_features_fixed": 9,
+  "share_real": 0.9837330119637948,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Sample number.",
+ "alone": {
+  "leakage": {
+   "value": -0.004864096641540527,
+   "low": -0.01430612951517105,
+   "high": 0.005722463130950928
+  },
+  "duplicate": {
+   "value": 0.000806272029876709,
+   "low": -0.0028661414980888367,
+   "high": 0.007025030255317687
+  },
+  "label": {
+   "value": 0.00057220458984375,
+   "low": -0.011480690538883207,
+   "high": 0.011480690538883176
+  }
+ },
+ "groups": {
+  "duplicate/exact/possible": {
+   "findings": 47,
+   "rows": 282,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "7 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      1,
+      98,
+      204,
+      272,
+      537,
+      561
+     ]
+    },
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      5,
+      49
+     ]
+    },
+    {
+     "id": "D:2",
+     "title": "7 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      11,
+      151,
+      181,
+      208,
+      209,
+      229
+     ]
+    },
+    {
+     "id": "D:3",
+     "title": "8 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      12,
+      29,
+      36,
+      145,
+      366,
+      430
+     ]
+    },
+    {
+     "id": "D:4",
+     "title": "10 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      17,
+      137,
+      499,
+      500,
+      502,
+      539
+     ]
+    },
+    {
+     "id": "D:5",
+     "title": "9 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      18,
+      67,
+      89,
+      93,
+      179,
+      196
+     ]
+    },
+    {
+     "id": "D:6",
+     "title": "3 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      20,
+      183,
+      501
+     ]
+    },
+    {
+     "id": "D:7",
+     "title": "20 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      23,
+      200,
+      258,
+      277,
+      393,
+      396
+     ]
+    }
+   ]
+  },
+  "duplicate/exact/strong": {
+   "findings": 1,
+   "rows": 2,
+   "examples": [
+    {
+     "id": "D:17",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: about 1 in 356,501.",
+     "rows": [
+      63,
+      255
+     ]
+    }
+   ]
+  },
+  "leakage/identifier/strong": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:id",
+     "title": "id looks like a row identifier",
+     "why": "It is flagged because 92% of its whole-number values are different and the name looks like an identifier. An identifier should carry no information about the target; if the file is ordered by outcome or date, a model can still exploit it.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:cell_size",
+     "title": "cell_size is one of the strongest columns",
+     "why": "On its own it explains 69% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:cell_shape",
+     "title": "cell_shape is one of the strongest columns",
+     "why": "On its own it explains 67% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:bare_nuclei",
+     "title": "bare_nuclei is one of the strongest columns",
+     "why": "On its own it explains 58% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 5,
+   "rows": 5,
+   "examples": [
+    {
+     "id": "Y:196",
+     "title": "Row 197: labelled 2, looks like 4",
+     "why": "Models that never saw this row give its own label 0% and '4' 99.9%. It may be mislabelled, or just unusual.",
+     "rows": [
+      197
+     ]
+    },
+    {
+     "id": "Y:40",
+     "title": "Row 41: labelled 2, looks like 4",
+     "why": "Models that never saw this row give its own label 1% and '4' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      41
+     ]
+    },
+    {
+     "id": "Y:252",
+     "title": "Row 253: labelled 2, looks like 4",
+     "why": "Models that never saw this row give its own label 1% and '4' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      253
+     ]
+    },
+    {
+     "id": "Y:222",
+     "title": "Row 223: labelled 4, looks like 2",
+     "why": "Models that never saw this row give its own label 2% and '2' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      223
+     ]
+    },
+    {
+     "id": "Y:434",
+     "title": "Row 435: labelled 2, looks like 4",
+     "why": "Models that never saw this row give its own label 2% and '4' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      435
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "cell_size",
+   0.6926088863396329
+  ],
+  [
+   "cell_shape",
+   0.6694680822880373
+  ],
+  [
+   "bare_nuclei",
+   0.5829279545828183
+  ],
+  [
+   "bland_chromatin",
+   0.5635613549150926
+  ],
+  [
+   "epithelial_size",
+   0.5165357517069527
+  ]
+ ]
+}

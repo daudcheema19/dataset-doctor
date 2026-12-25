@@ -1,0 +1,419 @@
+{
+ "name": "heart-disease-comprehensive",
+ "summary": {
+  "rows": 1190,
+  "train_rows": 1190,
+  "test_rows": 0,
+  "features": 11,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 3,
+  "modelled_rows": 1190,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 275,
+   "label": 44,
+   "drift": 0
+  },
+  "extra_copies": 272,
+  "expected_copies": 0.0,
+  "likely_label": 32,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 275,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9263305068016052,
+   "low": 0.9067155420780182,
+   "high": 0.9467907458543777
+  },
+  "fixed": {
+   "value": 0.8728597164154053,
+   "low": 0.8502732515335083,
+   "high": 0.8950819969177246
+  },
+  "change": {
+   "value": -0.05347079038619995,
+   "low": -0.07566886097192764,
+   "high": -0.03249736130237579
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.055265456438064575,
+    "low": -0.07554391250014306,
+    "high": -0.035320676118135455
+   },
+   "label": {
+    "value": 0.001794666051864624,
+    "low": -0.0082819864153862,
+    "high": 0.011350235342979428
+   }
+  },
+  "baseline": 0.5285714268684387,
+  "baseline_fixed": 0.5540983606557377,
+  "accepted": 307,
+  "n_scored": 1190,
+  "n_scored_fixed": 915,
+  "n_features": 11,
+  "n_features_fixed": 11,
+  "share_real": 0.8013930337259113,
+  "cv_on_train": null,
+  "label_ceiling": 0.907832422586521
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9263305068016052,
+   "low": 0.9067155420780182,
+   "high": 0.9467907458543777
+  },
+  "fixed": {
+   "value": 0.8633880019187927,
+   "low": 0.8414753809571266,
+   "high": 0.885273240506649
+  },
+  "change": {
+   "value": -0.0629425048828125,
+   "low": -0.0839849516749382,
+   "high": -0.039420089125633245
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.0629425048828125,
+    "low": -0.0839849516749382,
+    "high": -0.039420089125633245
+   }
+  },
+  "baseline": 0.5285714268684387,
+  "baseline_fixed": 0.5540983606557377,
+  "accepted": 275,
+  "n_scored": 1190,
+  "n_scored_fixed": 915,
+  "n_features": 11,
+  "n_features_fixed": 11,
+  "share_real": 0.7775803416355032,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "The file joins five sources, two of which share patients.",
+ "alone": {
+  "duplicate": {
+   "value": -0.0629425048828125,
+   "low": -0.0839849516749382,
+   "high": -0.039420089125633245
+  },
+  "label": {
+   "value": -0.005882382392883301,
+   "low": -0.020168066024780273,
+   "high": 0.005882382392883301
+  }
+ },
+ "groups": {
+  "duplicate/exact/strong": {
+   "findings": 272,
+   "rows": 544,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      91,
+      164
+     ]
+    },
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      557,
+      605
+     ]
+    },
+    {
+     "id": "D:2",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      618,
+      1043
+     ]
+    },
+    {
+     "id": "D:3",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      619,
+      1040
+     ]
+    },
+    {
+     "id": "D:4",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      620,
+      1147
+     ]
+    },
+    {
+     "id": "D:5",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      621,
+      1140
+     ]
+    },
+    {
+     "id": "D:6",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      622,
+      1121
+     ]
+    },
+    {
+     "id": "D:7",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      623,
+      939
+     ]
+    }
+   ]
+  },
+  "duplicate/near/likely": {
+   "findings": 3,
+   "rows": 6,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 27,856.",
+     "rows": [
+      66,
+      234
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows identical except for resting_ecg",
+     "why": "Coincidence would match every other column about 1 in 175,909 times.",
+     "rows": [
+      445,
+      597
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 27,439.",
+     "rows": [
+      644,
+      786
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:ST_slope",
+     "title": "ST_slope is one of the strongest columns",
+     "why": "On its own it explains 30% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:chest_pain_type",
+     "title": "chest_pain_type is one of the strongest columns",
+     "why": "On its own it explains 22% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:exercise_angina",
+     "title": "exercise_angina is one of the strongest columns",
+     "why": "On its own it explains 19% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 32,
+   "rows": 32,
+   "examples": [
+    {
+     "id": "Y:557",
+     "title": "Row 558: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 0% and '1' 99.8%. It may be mislabelled, or just unusual.",
+     "rows": [
+      558
+     ]
+    },
+    {
+     "id": "Y:26",
+     "title": "Row 27: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 2% and '1' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      27
+     ]
+    },
+    {
+     "id": "Y:567",
+     "title": "Row 568: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 3% and '1' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      568
+     ]
+    },
+    {
+     "id": "Y:1161",
+     "title": "Row 1,162: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 3% and '0' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      1162
+     ]
+    },
+    {
+     "id": "Y:563",
+     "title": "Row 564: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 3% and '1' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      564
+     ]
+    },
+    {
+     "id": "Y:601",
+     "title": "Row 602: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 4% and '1' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      602
+     ]
+    },
+    {
+     "id": "Y:620",
+     "title": "Row 621: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 4% and '1' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      621
+     ]
+    },
+    {
+     "id": "Y:761",
+     "title": "Row 762: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 4% and '0' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      762
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 12,
+   "rows": 12,
+   "examples": [
+    {
+     "id": "Y:704",
+     "title": "Row 705: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 15% and '1' 85%. It may be mislabelled, or just unusual.",
+     "rows": [
+      705
+     ]
+    },
+    {
+     "id": "Y:279",
+     "title": "Row 280: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 16% and '1' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      280
+     ]
+    },
+    {
+     "id": "Y:119",
+     "title": "Row 120: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 17% and '0' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      120
+     ]
+    },
+    {
+     "id": "Y:337",
+     "title": "Row 338: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 18% and '1' 82%. It may be mislabelled, or just unusual.",
+     "rows": [
+      338
+     ]
+    },
+    {
+     "id": "Y:851",
+     "title": "Row 852: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 18% and '1' 82%. It may be mislabelled, or just unusual.",
+     "rows": [
+      852
+     ]
+    },
+    {
+     "id": "Y:1188",
+     "title": "Row 1,189: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 18% and '0' 82%. It may be mislabelled, or just unusual.",
+     "rows": [
+      1189
+     ]
+    },
+    {
+     "id": "Y:763",
+     "title": "Row 764: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 19% and '0' 81%. It may be mislabelled, or just unusual.",
+     "rows": [
+      764
+     ]
+    },
+    {
+     "id": "Y:664",
+     "title": "Row 665: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 20% and '0' 80%. It may be mislabelled, or just unusual.",
+     "rows": [
+      665
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "ST_slope",
+   0.297428781886787
+  ],
+  [
+   "chest_pain_type",
+   0.21594601422754534
+  ],
+  [
+   "exercise_angina",
+   0.18878400231198134
+  ],
+  [
+   "oldpeak",
+   0.11043646936667517
+  ],
+  [
+   "sex",
+   0.06539183380293545
+  ]
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "name": "heart-disease-cleveland",
+ "summary": {
+  "rows": 303,
+  "train_rows": 303,
+  "test_rows": 0,
+  "features": 13,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 5,
+  "modelled_rows": 303,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 1,
+   "label": 20,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 16,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 1,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.8072606921195984,
+   "low": 0.7590559363365174,
+   "high": 0.85203198492527
+  },
+  "fixed": {
+   "value": 0.8059602975845337,
+   "low": 0.7582781314849854,
+   "high": 0.8576986700296402
+  },
+  "change": {
+   "value": -0.0013003945350646973,
+   "low": -0.04020664095878601,
+   "high": 0.033160452544689134
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.001633763313293457,
+    "low": -0.020561521500349043,
+    "high": 0.014925409108400322
+   },
+   "label": {
+    "value": 0.00033336877822875977,
+    "low": -0.031369508057832715,
+    "high": 0.03301575779914856
+   }
+  },
+  "baseline": 0.5412541031837463,
+  "baseline_fixed": 0.5397350993377483,
+  "accepted": 17,
+  "n_scored": 303,
+  "n_scored_fixed": 302,
+  "n_features": 13,
+  "n_features_fixed": 13,
+  "share_real": 1.0008218191579685,
+  "cv_on_train": null,
+  "label_ceiling": 0.8589403973509933
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.8072606921195984,
+   "low": 0.7590758800506592,
+   "high": 0.8514851331710815
+  },
+  "fixed": {
+   "value": 0.8072606921195984,
+   "low": 0.7590758800506592,
+   "high": 0.8514851331710815
+  },
+  "change": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "contributions": {},
+  "baseline": 0.5412541031837463,
+  "baseline_fixed": 0.5412541254125413,
+  "accepted": 0,
+  "n_scored": 303,
+  "n_scored_fixed": 303,
+  "n_features": 13,
+  "n_features_fixed": 13,
+  "share_real": 0.9999999164351717,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "One pair of similar patients; no reason to think they are the same person.",
+ "alone": {
+  "duplicate": {
+   "value": -0.003287196159362793,
+   "low": -0.02162879556417465,
+   "high": 0.016556262969970703
+  },
+  "label": {
+   "value": -0.0013200640678405762,
+   "low": -0.0363861471414566,
+   "high": 0.029785470664501115
+  }
+ },
+ "groups": {
+  "duplicate/near/likely": {
+   "findings": 1,
+   "rows": 2,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 60,198.",
+     "rows": [
+      198,
+      218
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:thal",
+     "title": "thal is one of the strongest columns",
+     "why": "On its own it explains 19% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:cp",
+     "title": "cp is one of the strongest columns",
+     "why": "On its own it explains 18% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:ca",
+     "title": "ca is one of the strongest columns",
+     "why": "On its own it explains 14% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 16,
+   "rows": 16,
+   "examples": [
+    {
+     "id": "Y:145",
+     "title": "Row 146: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 1% and 'none' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      146
+     ]
+    },
+    {
+     "id": "Y:92",
+     "title": "Row 93: labelled none, looks like disease",
+     "why": "Models that never saw this row give its own label 4% and 'disease' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      93
+     ]
+    },
+    {
+     "id": "Y:252",
+     "title": "Row 253: labelled none, looks like disease",
+     "why": "Models that never saw this row give its own label 6% and 'disease' 94%. It may be mislabelled, or just unusual.",
+     "rows": [
+      253
+     ]
+    },
+    {
+     "id": "Y:301",
+     "title": "Row 302: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 7% and 'none' 93%. It may be mislabelled, or just unusual.",
+     "rows": [
+      302
+     ]
+    },
+    {
+     "id": "Y:261",
+     "title": "Row 262: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 8% and 'none' 92%. It may be mislabelled, or just unusual.",
+     "rows": [
+      262
+     ]
+    },
+    {
+     "id": "Y:183",
+     "title": "Row 184: labelled none, looks like disease",
+     "why": "Models that never saw this row give its own label 10% and 'disease' 90%. It may be mislabelled, or just unusual.",
+     "rows": [
+      184
+     ]
+    },
+    {
+     "id": "Y:259",
+     "title": "Row 260: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 11% and 'none' 89%. It may be mislabelled, or just unusual.",
+     "rows": [
+      260
+     ]
+    },
+    {
+     "id": "Y:274",
+     "title": "Row 275: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 12% and 'none' 88%. It may be mislabelled, or just unusual.",
+     "rows": [
+      275
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 4,
+   "rows": 4,
+   "examples": [
+    {
+     "id": "Y:268",
+     "title": "Row 269: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 17% and 'none' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      269
+     ]
+    },
+    {
+     "id": "Y:294",
+     "title": "Row 295: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 19% and 'none' 81%. It may be mislabelled, or just unusual.",
+     "rows": [
+      295
+     ]
+    },
+    {
+     "id": "Y:16",
+     "title": "Row 17: labelled disease, looks like none",
+     "why": "Models that never saw this row give its own label 20% and 'none' 80%. It may be mislabelled, or just unusual.",
+     "rows": [
+      17
+     ]
+    },
+    {
+     "id": "Y:271",
+     "title": "Row 272: labelled none, looks like disease",
+     "why": "Models that never saw this row give its own label 23% and 'disease' 77%. It may be mislabelled, or just unusual.",
+     "rows": [
+      272
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "thal",
+   0.19185017495068835
+  ],
+  [
+   "cp",
+   0.1833501792296387
+  ],
+  [
+   "ca",
+   0.13868990496303346
+  ],
+  [
+   "exang",
+   0.13175196072564532
+  ],
+  [
+   "slope",
+   0.10788909260743984
+  ]
+ ]
+}

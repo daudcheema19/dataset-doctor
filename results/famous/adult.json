@@ -1,0 +1,545 @@
+{
+ "name": "adult",
+ "summary": {
+  "rows": 48842,
+  "train_rows": 32561,
+  "test_rows": 16281,
+  "features": 14,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "auc",
+  "repeats": 1,
+  "modelled_rows": 10000,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 141,
+   "label": 201,
+   "drift": 0
+  },
+  "extra_copies": 57,
+  "expected_copies": 0.0,
+  "likely_label": 113,
+  "drift_auc": 0.49804211111111113,
+  "notes": [
+   "Models use a random 10,000 of 48,842 rows; the duplicate search used all rows."
+  ],
+  "extra_copies_flagged": 133,
+  "conflicting_groups": 5,
+  "cross_groups": 67
+ },
+ "result": {
+  "metric": "auc",
+  "metric_name": "ROC AUC",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.918660044670105,
+   "low": 0.90968659222126,
+   "high": 0.9285770758986472
+  },
+  "fixed": {
+   "value": 0.9178160429000854,
+   "low": 0.9087938740849495,
+   "high": 0.9280537158250809
+  },
+  "change": {
+   "value": -0.0008440017700195312,
+   "low": -0.003892646729946136,
+   "high": 0.0025140717625617955
+  },
+  "contributions": {
+   "duplicate": {
+    "value": 0.0006438493728637695,
+    "low": -0.000643351674079895,
+    "high": 0.002069058269262313
+   },
+   "label": {
+    "value": -0.0014878511428833008,
+    "low": -0.004597757011651993,
+    "high": 0.001566262543201445
+   }
+  },
+  "baseline": 0.5,
+  "baseline_fixed": 0.5,
+  "accepted": 242,
+  "n_scored": 3338,
+  "n_scored_fixed": 3335,
+  "n_features": 14,
+  "n_features_fixed": 14,
+  "share_real": 0.9979840403191936,
+  "cv_on_train": 0.9152977372464047,
+  "label_ceiling": null
+ },
+ "reviewed": {
+  "metric": "auc",
+  "metric_name": "ROC AUC",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.918660044670105,
+   "low": 0.90968659222126,
+   "high": 0.9285770758986472
+  },
+  "fixed": {
+   "value": 0.9180131554603577,
+   "low": 0.9087529823184013,
+   "high": 0.9279502108693123
+  },
+  "change": {
+   "value": -0.0006468892097473145,
+   "low": -0.0025868818163871767,
+   "high": 0.0016711398959159836
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.0006468892097473145,
+    "low": -0.0025868818163871767,
+    "high": 0.0016711398959159836
+   }
+  },
+  "baseline": 0.5,
+  "baseline_fixed": 0.5,
+  "accepted": 129,
+  "n_scored": 3338,
+  "n_scored_fixed": 3335,
+  "n_features": 14,
+  "n_features_fixed": 14,
+  "share_real": 0.9984548580214836,
+  "cv_on_train": 0.9152977372464047,
+  "label_ceiling": null
+ },
+ "review": "Copies match on every column including the census weight, so they are treated as copies.",
+ "alone": {
+  "duplicate": {
+   "value": -0.0006468892097473145,
+   "low": -0.0025868818163871767,
+   "high": 0.0016711398959159836
+  },
+  "label": {
+   "value": -0.0027785897254943848,
+   "low": -0.006323538720607758,
+   "high": 0.0006515860557556137
+  }
+ },
+ "groups": {
+  "duplicate/exact/strong": {
+   "findings": 42,
+   "rows": 87,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million. The copies disagree on the target.",
+     "rows": [
+      849,
+      22762
+     ]
+    },
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million. Copies are in both the training and the test file.",
+     "rows": [
+      2196,
+      12489
+     ]
+    },
+    {
+     "id": "D:2",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      2304,
+      5105
+     ]
+    },
+    {
+     "id": "D:3",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million. Copies are in both the training and the test file.",
+     "rows": [
+      3119,
+      1669
+     ]
+    },
+    {
+     "id": "D:5",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      3918,
+      31994
+     ]
+    },
+    {
+     "id": "D:6",
+     "title": "3 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million. Copies are in both the training and the test file.",
+     "rows": [
+      4326,
+      4882,
+      14309
+     ]
+    },
+    {
+     "id": "D:7",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      4768,
+      9172
+     ]
+    },
+    {
+     "id": "D:8",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      4941,
+      29158
+     ]
+    }
+   ]
+  },
+  "duplicate/exact/possible": {
+   "findings": 12,
+   "rows": 24,
+   "examples": [
+    {
+     "id": "D:4",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Copies are in both the training and the test file.",
+     "rows": [
+      3446,
+      5908
+     ]
+    },
+    {
+     "id": "D:12",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      6991,
+      21319
+     ]
+    },
+    {
+     "id": "D:24",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Copies are in both the training and the test file.",
+     "rows": [
+      14582,
+      14488
+     ]
+    },
+    {
+     "id": "D:25",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Copies are in both the training and the test file.",
+     "rows": [
+      14691,
+      14399
+     ]
+    },
+    {
+     "id": "D:27",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      16298,
+      17041
+     ]
+    },
+    {
+     "id": "D:28",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Copies are in both the training and the test file. The copies disagree on the target.",
+     "rows": [
+      16684,
+      1782
+     ]
+    },
+    {
+     "id": "D:31",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      17674,
+      18699
+     ]
+    },
+    {
+     "id": "D:34",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Copies are in both the training and the test file.",
+     "rows": [
+      19568,
+      11747
+     ]
+    }
+   ]
+  },
+  "duplicate/near/likely": {
+   "findings": 87,
+   "rows": 175,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows identical except for capital_gain",
+     "why": "Coincidence would match every other column less than 1 in a million times. Copies are in both the training and the test file.",
+     "rows": [
+      231,
+      12616
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows identical except for age",
+     "why": "Coincidence would match every other column less than 1 in a million times. Copies are in both the training and the test file.",
+     "rows": [
+      327,
+      8840
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "2 rows identical except for age",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      584,
+      9189
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "2 rows identical except for occupation",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      707,
+      6716
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "2 rows identical except for age",
+     "why": "Coincidence would match every other column less than 1 in a million times. Copies are in both the training and the test file.",
+     "rows": [
+      903,
+      2749
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "2 rows identical except for fnlwgt",
+     "why": "Coincidence would match every other column about 1 in 750,905 times.",
+     "rows": [
+      999,
+      28987
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "2 rows identical except for hours_per_week",
+     "why": "Coincidence would match every other column about 1 in 279,031 times. Copies are in both the training and the test file.",
+     "rows": [
+      1153,
+      3672
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "2 rows identical except for age",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      2006,
+      10976
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:relationship",
+     "title": "relationship is one of the strongest columns",
+     "why": "On its own it explains 21% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:marital_status",
+     "title": "marital_status is one of the strongest columns",
+     "why": "On its own it explains 20% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:capital_gain",
+     "title": "capital_gain is one of the strongest columns",
+     "why": "On its own it explains 12% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 113,
+   "rows": 113,
+   "examples": [
+    {
+     "id": "Y:32214",
+     "title": "Row 32,215: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 0% and '<=50K' 99.6%. It may be mislabelled, or just unusual.",
+     "rows": [
+      32215
+     ]
+    },
+    {
+     "id": "Y:7741",
+     "title": "Row 7,742: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 1% and '<=50K' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      7742
+     ]
+    },
+    {
+     "id": "Y:20140",
+     "title": "Row 20,141: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 1% and '<=50K' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      20141
+     ]
+    },
+    {
+     "id": "Y:30227",
+     "title": "Row 30,228: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 1% and '<=50K' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      30228
+     ]
+    },
+    {
+     "id": "Y:14962",
+     "title": "Row 14,963: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 1% and '<=50K' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      14963
+     ]
+    },
+    {
+     "id": "Y:2817",
+     "title": "Row 2,818: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 1% and '<=50K' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      2818
+     ]
+    },
+    {
+     "id": "Y:6590",
+     "title": "Row 6,591: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 1% and '<=50K' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      6591
+     ]
+    },
+    {
+     "id": "Y:17186",
+     "title": "Row 17,187: labelled >50K, looks like <=50K",
+     "why": "Models that never saw this row give its own label 2% and '<=50K' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      17187
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 88,
+   "rows": 88,
+   "examples": [
+    {
+     "id": "Y:218",
+     "title": "Row 219: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 15% and '>50K' 85%. It may be mislabelled, or just unusual.",
+     "rows": [
+      219
+     ]
+    },
+    {
+     "id": "Y:10947",
+     "title": "Row 10,948: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 16% and '>50K' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      10948
+     ]
+    },
+    {
+     "id": "Y:3248",
+     "title": "Row 3,249: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 16% and '>50K' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      3249
+     ]
+    },
+    {
+     "id": "Y:27346",
+     "title": "Row 27,347: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 16% and '>50K' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      27347
+     ]
+    },
+    {
+     "id": "Y:4136",
+     "title": "Row 4,137: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 16% and '>50K' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      4137
+     ]
+    },
+    {
+     "id": "Y:12865",
+     "title": "Row 12,866: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 16% and '>50K' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      12866
+     ]
+    },
+    {
+     "id": "Y:23873",
+     "title": "Row 23,874: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 17% and '>50K' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      23874
+     ]
+    },
+    {
+     "id": "Y:11848",
+     "title": "Row 11,849: labelled <=50K, looks like >50K",
+     "why": "Models that never saw this row give its own label 17% and '>50K' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      11849
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "relationship",
+   0.20671518087484908
+  ],
+  [
+   "marital_status",
+   0.1990698525497855
+  ],
+  [
+   "capital_gain",
+   0.12042557590595515
+  ],
+  [
+   "education",
+   0.1197784084122534
+  ],
+  [
+   "education_num",
+   0.11886795936187355
+  ]
+ ]
+}

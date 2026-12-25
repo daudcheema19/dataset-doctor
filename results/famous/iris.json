@@ -1,0 +1,351 @@
+{
+ "name": "iris",
+ "summary": {
+  "rows": 150,
+  "train_rows": 150,
+  "test_rows": 0,
+  "features": 4,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 5,
+  "modelled_rows": 150,
+  "counts": {
+   "leakage": 2,
+   "duplicate": 2,
+   "label": 25,
+   "drift": 0
+  },
+  "extra_copies": 3,
+  "expected_copies": 0.0,
+  "likely_label": 10,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 2,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9453333020210266,
+   "low": 0.901282912492752,
+   "high": 0.9864909991621971
+  },
+  "fixed": {
+   "value": 0.7081080675125122,
+   "low": 0.6283783912658691,
+   "high": 0.7905405163764954
+  },
+  "change": {
+   "value": -0.2372252345085144,
+   "low": -0.3326369136571884,
+   "high": -0.14926347285509112
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.24673873186111447,
+    "low": -0.3277150829633077,
+    "high": -0.16661111066738768
+   },
+   "duplicate": {
+    "value": 0.0005495548248291015,
+    "low": -0.010356954981883366,
+    "high": 0.010135124623775481
+   },
+   "label": {
+    "value": 0.008963942527770996,
+    "low": -0.022373125453790027,
+    "high": 0.03833786423007642
+   }
+  },
+  "baseline": 0.3333333432674408,
+  "baseline_fixed": 0.33783783783783783,
+  "accepted": 13,
+  "n_scored": 150,
+  "n_scored_fixed": 148,
+  "n_features": 4,
+  "n_features_fixed": 2,
+  "share_real": 0.6050167559304674,
+  "cv_on_train": null,
+  "label_ceiling": 0.7702702702702702
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9453333020210266,
+   "low": 0.901282912492752,
+   "high": 0.9864909991621971
+  },
+  "fixed": {
+   "value": 0.9472972750663757,
+   "low": 0.9054054021835327,
+   "high": 0.9864864945411682
+  },
+  "change": {
+   "value": 0.001963973045349121,
+   "low": -0.014579644799232482,
+   "high": 0.024906620383262624
+  },
+  "contributions": {
+   "duplicate": {
+    "value": 0.001963973045349121,
+    "low": -0.014579644799232482,
+    "high": 0.024906620383262624
+   }
+  },
+  "baseline": 0.3333333432674408,
+  "baseline_fixed": 0.33783783783783783,
+  "accepted": 1,
+  "n_scored": 150,
+  "n_scored_fixed": 148,
+  "n_features": 4,
+  "n_features_fixed": 4,
+  "share_real": 0.9958488207577301,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Petal measurements are ordinary features: the tool's leak findings are false alarms. The copies are real.",
+ "alone": {
+  "leakage": {
+   "value": -0.25599998235702515,
+   "low": -0.33999997526407244,
+   "high": -0.18000000715255737
+  },
+  "duplicate": {
+   "value": 0.001963973045349121,
+   "low": -0.014579644799232482,
+   "high": 0.024906620383262624
+  },
+  "label": {
+   "value": 0.0,
+   "low": -0.03333330154418945,
+   "high": 0.046666622161865234
+  }
+ },
+ "groups": {
+  "duplicate/exact/strong": {
+   "findings": 1,
+   "rows": 3,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "3 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      10,
+      35,
+      38
+     ]
+    }
+   ]
+  },
+  "duplicate/exact/possible": {
+   "findings": 1,
+   "rows": 2,
+   "examples": [
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      102,
+      143
+     ]
+    }
+   ]
+  },
+  "leakage/strong column/likely": {
+   "findings": 2,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:petal_width",
+     "title": "petal_width may give the target away",
+     "why": "On its own it explains 82% of the target; all other columns together explain 23%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    },
+    {
+     "id": "L:petal_length",
+     "title": "petal_length may give the target away",
+     "why": "On its own it explains 80% of the target; all other columns together explain 23%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:sepal_length",
+     "title": "sepal_length is one of the strongest columns",
+     "why": "On its own it explains 7% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 10,
+   "rows": 10,
+   "examples": [
+    {
+     "id": "Y:50",
+     "title": "Row 51: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 7% and 'Iris-virginica' 93%. It may be mislabelled, or just unusual.",
+     "rows": [
+      51
+     ]
+    },
+    {
+     "id": "Y:119",
+     "title": "Row 120: labelled Iris-virginica, looks like Iris-versicolor",
+     "why": "Models that never saw this row give its own label 8% and 'Iris-versicolor' 92%. It may be mislabelled, or just unusual.",
+     "rows": [
+      120
+     ]
+    },
+    {
+     "id": "Y:106",
+     "title": "Row 107: labelled Iris-virginica, looks like Iris-versicolor",
+     "why": "Models that never saw this row give its own label 2% and 'Iris-versicolor' 86%. It may be mislabelled, or just unusual.",
+     "rows": [
+      107
+     ]
+    },
+    {
+     "id": "Y:113",
+     "title": "Row 114: labelled Iris-virginica, looks like Iris-versicolor",
+     "why": "Models that never saw this row give its own label 9% and 'Iris-versicolor' 90%. It may be mislabelled, or just unusual.",
+     "rows": [
+      114
+     ]
+    },
+    {
+     "id": "Y:52",
+     "title": "Row 53: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 10% and 'Iris-virginica' 90%. It may be mislabelled, or just unusual.",
+     "rows": [
+      53
+     ]
+    },
+    {
+     "id": "Y:76",
+     "title": "Row 77: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 12% and 'Iris-virginica' 88%. It may be mislabelled, or just unusual.",
+     "rows": [
+      77
+     ]
+    },
+    {
+     "id": "Y:75",
+     "title": "Row 76: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 12% and 'Iris-virginica' 88%. It may be mislabelled, or just unusual.",
+     "rows": [
+      76
+     ]
+    },
+    {
+     "id": "Y:121",
+     "title": "Row 122: labelled Iris-virginica, looks like Iris-versicolor",
+     "why": "Models that never saw this row give its own label 11% and 'Iris-versicolor' 86%. It may be mislabelled, or just unusual.",
+     "rows": [
+      122
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 15,
+   "rows": 15,
+   "examples": [
+    {
+     "id": "Y:134",
+     "title": "Row 135: labelled Iris-virginica, looks like Iris-versicolor",
+     "why": "Models that never saw this row give its own label 16% and 'Iris-versicolor' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      135
+     ]
+    },
+    {
+     "id": "Y:51",
+     "title": "Row 52: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 20% and 'Iris-virginica' 80%. It may be mislabelled, or just unusual.",
+     "rows": [
+      52
+     ]
+    },
+    {
+     "id": "Y:77",
+     "title": "Row 78: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 21% and 'Iris-virginica' 79%. It may be mislabelled, or just unusual.",
+     "rows": [
+      78
+     ]
+    },
+    {
+     "id": "Y:41",
+     "title": "Row 42: labelled Iris-setosa, looks like Iris-versicolor",
+     "why": "Models that never saw this row give its own label 20% and 'Iris-versicolor' 79%. It may be mislabelled, or just unusual.",
+     "rows": [
+      42
+     ]
+    },
+    {
+     "id": "Y:149",
+     "title": "Row 150: labelled Iris-virginica, looks like Iris-versicolor",
+     "why": "Models that never saw this row give its own label 21% and 'Iris-versicolor' 76%. It may be mislabelled, or just unusual.",
+     "rows": [
+      150
+     ]
+    },
+    {
+     "id": "Y:74",
+     "title": "Row 75: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 22% and 'Iris-virginica' 77%. It may be mislabelled, or just unusual.",
+     "rows": [
+      75
+     ]
+    },
+    {
+     "id": "Y:85",
+     "title": "Row 86: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 17% and 'Iris-virginica' 70%. It may be mislabelled, or just unusual.",
+     "rows": [
+      86
+     ]
+    },
+    {
+     "id": "Y:72",
+     "title": "Row 73: labelled Iris-versicolor, looks like Iris-virginica",
+     "why": "Models that never saw this row give its own label 23% and 'Iris-virginica' 76%. It may be mislabelled, or just unusual.",
+     "rows": [
+      73
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "petal_width",
+   0.8203367921464019
+  ],
+  [
+   "petal_length",
+   0.7952456914470232
+  ],
+  [
+   "sepal_length",
+   0.06934517580046329
+  ],
+  [
+   "sepal_width",
+   0.0478836802705187
+  ]
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "name": "pima-diabetes",
+ "summary": {
+  "rows": 768,
+  "train_rows": 768,
+  "test_rows": 0,
+  "features": 8,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 5,
+  "modelled_rows": 768,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 0,
+   "label": 81,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 33,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 0,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.7455729246139526,
+   "low": 0.7122070118784904,
+   "high": 0.7799804881215096
+  },
+  "fixed": {
+   "value": 0.7518229484558105,
+   "low": 0.72265625,
+   "high": 0.7838867381215096
+  },
+  "change": {
+   "value": 0.00625002384185791,
+   "low": -0.014322878420352935,
+   "high": 0.026041686534881592
+  },
+  "contributions": {
+   "label": {
+    "value": 0.00625002384185791,
+    "low": -0.014322878420352935,
+    "high": 0.026041686534881592
+   }
+  },
+  "baseline": 0.6510416865348816,
+  "baseline_fixed": 0.6510416666666666,
+  "accepted": 33,
+  "n_scored": 768,
+  "n_scored_fixed": 768,
+  "n_features": 8,
+  "n_features_fixed": 8,
+  "share_real": 1.0661161732045126,
+  "cv_on_train": null,
+  "label_ceiling": 0.7947916666666666
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.7455729246139526,
+   "low": 0.7122070118784904,
+   "high": 0.7799804881215096
+  },
+  "fixed": {
+   "value": 0.7455729246139526,
+   "low": 0.7122070118784904,
+   "high": 0.7799804881215096
+  },
+  "change": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "contributions": {},
+  "baseline": 0.6510416865348816,
+  "baseline_fixed": 0.6510416666666666,
+  "accepted": 0,
+  "n_scored": 768,
+  "n_scored_fixed": 768,
+  "n_features": 8,
+  "n_features_fixed": 8,
+  "share_real": 1.0000002101761847,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "",
+ "alone": {
+  "label": {
+   "value": 0.00625002384185791,
+   "low": -0.014322878420352935,
+   "high": 0.026041686534881592
+  }
+ },
+ "groups": {
+  "label/label/likely": {
+   "findings": 33,
+   "rows": 33,
+   "examples": [
+    {
+     "id": "Y:197",
+     "title": "Row 198: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 4% and 'tested_negative' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      198
+     ]
+    },
+    {
+     "id": "Y:487",
+     "title": "Row 488: labelled tested_negative, looks like tested_positive",
+     "why": "Models that never saw this row give its own label 4% and 'tested_positive' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      488
+     ]
+    },
+    {
+     "id": "Y:228",
+     "title": "Row 229: labelled tested_negative, looks like tested_positive",
+     "why": "Models that never saw this row give its own label 4% and 'tested_positive' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      229
+     ]
+    },
+    {
+     "id": "Y:349",
+     "title": "Row 350: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 5% and 'tested_negative' 95%. It may be mislabelled, or just unusual.",
+     "rows": [
+      350
+     ]
+    },
+    {
+     "id": "Y:6",
+     "title": "Row 7: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 5% and 'tested_negative' 95%. It may be mislabelled, or just unusual.",
+     "rows": [
+      7
+     ]
+    },
+    {
+     "id": "Y:109",
+     "title": "Row 110: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 6% and 'tested_negative' 94%. It may be mislabelled, or just unusual.",
+     "rows": [
+      110
+     ]
+    },
+    {
+     "id": "Y:502",
+     "title": "Row 503: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 7% and 'tested_negative' 93%. It may be mislabelled, or just unusual.",
+     "rows": [
+      503
+     ]
+    },
+    {
+     "id": "Y:321",
+     "title": "Row 322: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 7% and 'tested_negative' 93%. It may be mislabelled, or just unusual.",
+     "rows": [
+      322
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 48,
+   "rows": 48,
+   "examples": [
+    {
+     "id": "Y:242",
+     "title": "Row 243: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 15% and 'tested_negative' 85%. It may be mislabelled, or just unusual.",
+     "rows": [
+      243
+     ]
+    },
+    {
+     "id": "Y:619",
+     "title": "Row 620: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 15% and 'tested_negative' 85%. It may be mislabelled, or just unusual.",
+     "rows": [
+      620
+     ]
+    },
+    {
+     "id": "Y:429",
+     "title": "Row 430: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 16% and 'tested_negative' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      430
+     ]
+    },
+    {
+     "id": "Y:93",
+     "title": "Row 94: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 16% and 'tested_negative' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      94
+     ]
+    },
+    {
+     "id": "Y:703",
+     "title": "Row 704: labelled tested_negative, looks like tested_positive",
+     "why": "Models that never saw this row give its own label 17% and 'tested_positive' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      704
+     ]
+    },
+    {
+     "id": "Y:178",
+     "title": "Row 179: labelled tested_negative, looks like tested_positive",
+     "why": "Models that never saw this row give its own label 17% and 'tested_positive' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      179
+     ]
+    },
+    {
+     "id": "Y:19",
+     "title": "Row 20: labelled tested_positive, looks like tested_negative",
+     "why": "Models that never saw this row give its own label 17% and 'tested_negative' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      20
+     ]
+    },
+    {
+     "id": "Y:54",
+     "title": "Row 55: labelled tested_negative, looks like tested_positive",
+     "why": "Models that never saw this row give its own label 18% and 'tested_positive' 82%. It may be mislabelled, or just unusual.",
+     "rows": [
+      55
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "preg",
+   0.0295045424711482
+  ],
+  [
+   "age",
+   -0.0553170721276246
+  ],
+  [
+   "plas",
+   -0.07071917190799715
+  ],
+  [
+   "skin",
+   -0.09992812278931251
+  ],
+  [
+   "pres",
+   -0.11106176471481866
+  ]
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "name": "student-performance",
+ "summary": {
+  "rows": 649,
+  "train_rows": 649,
+  "test_rows": 0,
+  "features": 32,
+  "task": "regression",
+  "model": "boosted trees",
+  "metric": "r2",
+  "repeats": 5,
+  "modelled_rows": 649,
+  "counts": {
+   "leakage": 2,
+   "duplicate": 0,
+   "label": 5,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 4,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 0,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.8218439452509351,
+   "low": 0.7692890010899901,
+   "high": 0.864789875434297
+  },
+  "fixed": {
+   "value": 0.8292315178904184,
+   "low": 0.7824687548332919,
+   "high": 0.8670416673494056
+  },
+  "change": {
+   "value": 0.0073875726394833086,
+   "low": -0.010237138692733976,
+   "high": 0.027337964679487372
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.0054995906754979895,
+    "low": -0.01574511634875929,
+    "high": 0.003825079153051673
+   },
+   "label": {
+    "value": 0.012887163314981298,
+    "low": -0.0004818902193878752,
+    "high": 0.029572345129373068
+   }
+  },
+  "baseline": 2.220446049250313e-16,
+  "baseline_fixed": 2.220446049250313e-16,
+  "accepted": 5,
+  "n_scored": 649,
+  "n_scored_fixed": 649,
+  "n_features": 32,
+  "n_features_fixed": 31,
+  "share_real": 1.0089890211909118,
+  "cv_on_train": null,
+  "label_ceiling": 0.8631767443712889
+ },
+ "reviewed": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.8218439452509351,
+   "low": 0.7692890010899901,
+   "high": 0.864789875434297
+  },
+  "fixed": {
+   "value": 0.24723473483710948,
+   "low": 0.1385153604489048,
+   "high": 0.34381398999720225
+  },
+  "change": {
+   "value": -0.5746092104138256,
+   "low": -0.6763113568408678,
+   "high": -0.4554710188805096
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.5746092104138256,
+    "low": -0.6763113568408678,
+    "high": -0.4554710188805096
+   }
+  },
+  "baseline": 2.220446049250313e-16,
+  "baseline_fixed": 2.220446049250313e-16,
+  "accepted": 2,
+  "n_scored": 649,
+  "n_scored_fixed": 649,
+  "n_features": 32,
+  "n_features_fixed": 30,
+  "share_real": 0.30082929522784363,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Earlier grades of the same course. Legitimate late in the year, not for early warning.",
+ "alone": {
+  "leakage": {
+   "value": -0.005905083656010057,
+   "low": -0.017762734189559617,
+   "high": 0.005271256026003774
+  },
+  "label": {
+   "value": 0.01248167033446923,
+   "low": -0.00412025514863236,
+   "high": 0.030410797870433035
+  }
+ },
+ "groups": {
+  "leakage/strong column/possible": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:G2",
+     "title": "G2 may give the target away",
+     "why": "On its own it explains 83% of the variation in the target; all other columns together explain 71%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strong column/likely": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:G1",
+     "title": "G1 may give the target away",
+     "why": "On its own it explains 69% of the variation in the target; all other columns together explain 26%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:failures",
+     "title": "failures is one of the strongest columns",
+     "why": "On its own it explains 18% of the variation in the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 4,
+   "rows": 4,
+   "examples": [
+    {
+     "id": "Y:172",
+     "title": "Row 173: G3 is 1, expected about 10.46",
+     "why": "The miss is 13.4 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      173
+     ]
+    },
+    {
+     "id": "Y:163",
+     "title": "Row 164: G3 is 0, expected about 9.578",
+     "why": "The miss is 12.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      164
+     ]
+    },
+    {
+     "id": "Y:61",
+     "title": "Row 62: G3 is 16, expected about 8.429",
+     "why": "The miss is 6.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      62
+     ]
+    },
+    {
+     "id": "Y:586",
+     "title": "Row 587: G3 is 0, expected about 7.812",
+     "why": "The miss is 6.1 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      587
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 1,
+   "rows": 1,
+   "examples": [
+    {
+     "id": "Y:639",
+     "title": "Row 640: G3 is 0, expected about 7.239",
+     "why": "The miss is 4.9 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      640
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "G2",
+   0.8317858510261794
+  ],
+  [
+   "G1",
+   0.6875230319448651
+  ],
+  [
+   "failures",
+   0.1829695060660501
+  ],
+  [
+   "higher",
+   0.1075043713299898
+  ],
+  [
+   "school",
+   0.07799845030883812
+  ]
+ ]
+}

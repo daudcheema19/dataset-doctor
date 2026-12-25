@@ -1,0 +1,345 @@
+{
+ "name": "bike-sharing-hourly",
+ "summary": {
+  "rows": 17379,
+  "train_rows": 17379,
+  "test_rows": 0,
+  "features": 16,
+  "task": "regression",
+  "model": "boosted trees",
+  "metric": "r2",
+  "repeats": 2,
+  "modelled_rows": 10000,
+  "counts": {
+   "leakage": 4,
+   "duplicate": 1461,
+   "label": 7,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 4,
+  "drift_auc": null,
+  "notes": [
+   "Models use a random 10,000 of 17,379 rows; the duplicate search used all rows."
+  ],
+  "extra_copies_flagged": 1638,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9993729569029695,
+   "low": 0.9992513026821476,
+   "high": 0.9994866920691974
+  },
+  "fixed": {
+   "value": 0.9429144088114674,
+   "low": 0.937932189195599,
+   "high": 0.9475401618117629
+  },
+  "change": {
+   "value": -0.05645854809150208,
+   "low": -0.06148450569293192,
+   "high": -0.05190997623529148
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.055152856096976025,
+    "low": -0.059786715679577634,
+    "high": -0.05087083643012123
+   },
+   "duplicate": {
+    "value": -0.0013800116432308902,
+    "low": -0.001967301839338417,
+    "high": -0.0009106893860339591
+   },
+   "label": {
+    "value": 7.431964870483845e-05,
+    "low": -0.0002348939965527689,
+    "high": 0.00043103804256818196
+   }
+  },
+  "baseline": -2.220446049250313e-16,
+  "baseline_fixed": 4.440892098500626e-16,
+  "accepted": 1468,
+  "n_scored": 10000,
+  "n_scored_fixed": 9079,
+  "n_features": 16,
+  "n_features_fixed": 13,
+  "share_real": 0.943506027753176,
+  "cv_on_train": null,
+  "label_ceiling": 0.9449187283753249
+ },
+ "reviewed": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9993729569029695,
+   "low": 0.9992053114178682,
+   "high": 0.9994806977766691
+  },
+  "fixed": {
+   "value": 0.9456179119969466,
+   "low": 0.9413626565759453,
+   "high": 0.9495013877582446
+  },
+  "change": {
+   "value": -0.0537550449060229,
+   "low": -0.05809403143733967,
+   "high": -0.049878822088235186
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.0537550449060229,
+    "low": -0.05809403143733967,
+    "high": -0.049878822088235186
+   }
+  },
+  "baseline": -2.220446049250313e-16,
+  "baseline_fixed": -2.220446049250313e-16,
+  "accepted": 3,
+  "n_scored": 10000,
+  "n_scored_fixed": 10000,
+  "n_features": 16,
+  "n_features_fixed": 13,
+  "share_real": 0.9462112272153047,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "The target is the sum of casual and registered. Near-identical rows are neighbouring hours, not copies.",
+ "alone": {
+  "leakage": {
+   "value": -0.0537550449060229,
+   "low": -0.05809403143733967,
+   "high": -0.049878822088235186
+  },
+  "duplicate": {
+   "value": -1.782261519078787e-05,
+   "low": -7.843190600061445e-05,
+   "high": 3.779095634283691e-05
+  },
+  "label": {
+   "value": -1.899188156051501e-05,
+   "low": -4.473004028492655e-05,
+   "high": 7.378407198641023e-06
+  }
+ },
+ "groups": {
+  "duplicate/near/likely": {
+   "findings": 1461,
+   "rows": 3099,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 166,976. Their targets differ.",
+     "rows": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 118,713. Their targets differ.",
+     "rows": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 331,839. Their targets differ.",
+     "rows": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million. Their targets differ.",
+     "rows": [
+      19,
+      20
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million. Their targets differ.",
+     "rows": [
+      28,
+      29
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 21,511.",
+     "rows": [
+      58,
+      59
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 319,893. Their targets differ.",
+     "rows": [
+      61,
+      62
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "3 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 21,935. Their targets differ.",
+     "rows": [
+      83,
+      84,
+      85
+     ]
+    }
+   ]
+  },
+  "leakage/identifier/strong": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:instant",
+     "title": "instant looks like a row identifier",
+     "why": "It is flagged because it counts the rows one by one. An identifier should carry no information about the target; if the file is ordered by outcome or date, a model can still exploit it.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/part of the target/strong": {
+   "findings": 2,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:casual",
+     "title": "casual may be part of the target",
+     "why": "cnt can be calculated exactly from casual and registered. If these are only known once the target is known, they are leaks.",
+     "rows": []
+    },
+    {
+     "id": "L:registered",
+     "title": "registered may be part of the target",
+     "why": "cnt can be calculated exactly from casual and registered. If these are only known once the target is known, they are leaks.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strong column/possible": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:hr",
+     "title": "hr may give the target away",
+     "why": "On its own it explains 49% of the variation in the target; all other columns together explain 39%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 4,
+   "rows": 4,
+   "examples": [
+    {
+     "id": "Y:11187",
+     "title": "Row 11,188: cnt is 597, expected about 162.9",
+     "why": "The miss is 8.1 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      11188
+     ]
+    },
+    {
+     "id": "Y:15936",
+     "title": "Row 15,937: cnt is 689, expected about 272.2",
+     "why": "The miss is 6.6 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      15937
+     ]
+    },
+    {
+     "id": "Y:16190",
+     "title": "Row 16,191: cnt is 540, expected about 178.3",
+     "why": "The miss is 6.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      16191
+     ]
+    },
+    {
+     "id": "Y:5537",
+     "title": "Row 5,538: cnt is 601, expected about 234.7",
+     "why": "The miss is 6.1 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      5538
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 3,
+   "rows": 3,
+   "examples": [
+    {
+     "id": "Y:11186",
+     "title": "Row 11,187: cnt is 387, expected about 120.6",
+     "why": "The miss is 5.9 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      11187
+     ]
+    },
+    {
+     "id": "Y:11595",
+     "title": "Row 11,596: cnt is 627, expected about 327.2",
+     "why": "The miss is 4.6 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      11596
+     ]
+    },
+    {
+     "id": "Y:6363",
+     "title": "Row 6,364: cnt is 530, expected about 254.6",
+     "why": "The miss is 4.6 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      6364
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "registered",
+   0.9498333477715547
+  ],
+  [
+   "casual",
+   0.5694483462876736
+  ],
+  [
+   "hr",
+   0.48591810360265886
+  ],
+  [
+   "atemp",
+   0.16870555522226405
+  ],
+  [
+   "temp",
+   0.16268754636981042
+  ]
+ ]
+}

@@ -1,0 +1,59 @@
+## copies found, share by dataset
+
+how              exact  jitter   one
+dataset                             
+churn             1.00    1.00  1.00
+cmc               0.02    0.69  0.00
+eucalyptus        1.00    0.66  0.99
+grid-stability    1.00    1.00  1.00
+kin8nm            1.00    1.00  1.00
+magic-telescope   1.00    1.00  1.00
+miami-housing     1.00    1.00  1.00
+nursery           0.00    0.00  0.00
+optdigits         1.00    1.00  1.00
+pendigits         1.00    1.00  1.00
+satimage          1.00    1.00  1.00
+steel-plates      1.00    0.92  1.00
+waveform          1.00    1.00  1.00
+
+## leaks caught, by how much they add to the score
+
+adds 0.05 or more: 50% of 197
+adds 0.15 or more: 78% of 77
+
+                runs  caught  honest_score
+dataset                                   
+churn              8    1.00          0.95
+cmc               40    0.62          0.52
+eucalyptus        38    0.26          0.66
+grid-stability    10    1.00          0.91
+kin8nm            35    0.57          0.68
+miami-housing     23    0.65          0.85
+satimage          16    0.31          0.89
+waveform          27    0.19          0.85
+
+## labels, 5% planted
+
+                 found_share  precision
+dataset                                
+churn                   0.55       0.67
+cmc                     0.10       0.40
+eucalyptus              0.24       0.39
+grid-stability          0.06       1.00
+kin8nm                  0.00       1.00
+magic-telescope         0.80       1.00
+miami-housing           0.12       0.83
+nursery                 0.67       0.95
+optdigits               0.74       0.99
+pendigits               0.78       0.98
+satimage                0.63       0.73
+steel-plates            0.82       1.00
+waveform                0.56       0.76
+
+## score recovery, absolute distance from the truth
+
+                         runs  given mean  given median  fixed mean  fixed median  naive mean  naive median
+all                      33.0       0.188         0.157       0.065         0.022       0.074         0.038
+leak ticked              21.0       0.267         0.226       0.083         0.022       0.095         0.050
+leak missed              12.0       0.051         0.041       0.034         0.023       0.037         0.025
+without nursery and cmc  27.0       0.173         0.157       0.026         0.017       0.036         0.032

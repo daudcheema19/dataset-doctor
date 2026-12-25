@@ -1,0 +1,53 @@
+## score recovery, means
+
+                        truth  given  fixed  naive  runs  covered
+damaged task                                                     
+False   classification  0.844  0.850  0.789  0.797    24    0.708
+        regression      0.793  0.798  0.798  0.802     9    0.667
+True    classification  0.797  0.948  0.785  0.796    24    0.333
+        regression      0.701  0.987  0.710  0.733     9    0.778
+
+## distance from the truth
+
+                        given_off signed  given_off absolute  fixed_off signed  fixed_off absolute  naive_off signed  naive_off absolute
+damaged task                                                                                                                            
+False   classification             0.006               0.011            -0.055               0.073            -0.047               0.079
+        regression                 0.005               0.012             0.005               0.012             0.009               0.014
+True    classification             0.152               0.152            -0.011               0.082            -0.001               0.090
+        regression                 0.286               0.286             0.009               0.021             0.032               0.032
+
+## per dataset
+
+                                       truth  given  fixed  naive  covered  leak_ticked
+damaged task           dataset                                                         
+False   classification cmc             0.504  0.525  0.531  0.538    1.000          0.0
+                       eucalyptus      0.622  0.645  0.641  0.662    1.000          0.0
+                       nursery         0.973  0.971  0.476  0.479    0.000          0.0
+                       optdigits       0.960  0.962  0.962  0.962    1.000          0.0
+                       pendigits       0.968  0.965  0.964  0.965    0.333          0.0
+                       satimage        0.889  0.885  0.886  0.899    1.000          0.0
+                       steel-plates    0.996  0.996  0.996  0.996    0.667          0.0
+                       waveform        0.840  0.849  0.855  0.877    0.667          0.0
+        regression     grid-stability  0.901  0.896  0.896  0.896    0.333          0.0
+                       kin8nm          0.628  0.650  0.650  0.650    0.667          0.0
+                       miami-housing   0.850  0.848  0.847  0.860    1.000          0.0
+True    classification cmc             0.484  0.939  0.598  0.606    0.000          1.0
+                       eucalyptus      0.592  0.935  0.609  0.633    0.667          1.0
+                       nursery         0.904  0.960  0.538  0.541    0.000          1.0
+                       optdigits       0.908  0.949  0.932  0.935    0.000          0.0
+                       pendigits       0.914  0.944  0.924  0.927    0.667          0.0
+                       satimage        0.841  0.947  0.925  0.931    0.000          0.0
+                       steel-plates    0.934  0.962  0.949  0.953    0.333          0.0
+                       waveform        0.796  0.952  0.804  0.838    1.000          1.0
+        regression     grid-stability  0.796  0.990  0.796  0.809    1.000          1.0
+                       kin8nm          0.553  0.990  0.588  0.588    0.333          1.0
+                       miami-housing   0.755  0.982  0.746  0.802    1.000          1.0
+
+## change in score from leaving out label suspects
+
+                     dropped  cv_global  cv_nested    tool  holdout   naive
+task           rate                                                        
+classification 0.0    0.0166     0.0034     0.0016  0.0036   0.0031  0.0175
+               0.1    0.0533     0.0167     0.0094  0.0117   0.0112  0.0625
+regression     0.0    0.0026     0.0006    -0.0009 -0.0002  -0.0002  0.0022
+               0.1    0.0156     0.0170     0.0155  0.0143   0.0085  0.0956

@@ -1,0 +1,383 @@
+{
+ "name": "covertype",
+ "summary": {
+  "rows": 581012,
+  "train_rows": 581012,
+  "test_rows": 0,
+  "features": 54,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 2,
+  "modelled_rows": 10000,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 19,
+   "label": 512,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 87,
+  "drift_auc": null,
+  "notes": [
+   "Models use a random 10,000 of 581,012 rows; the duplicate search used all rows.",
+   "Rare classes were sampled more heavily so the model can learn them; scores are weighted back to the true class shares."
+  ],
+  "extra_copies_flagged": 19,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.7517272233963013,
+   "low": 0.7417655006051064,
+   "high": 0.7620967328548431
+  },
+  "fixed": {
+   "value": 0.7541103959083557,
+   "low": 0.744628119468689,
+   "high": 0.7634223848581314
+  },
+  "change": {
+   "value": 0.0023831725120544434,
+   "low": -0.003928081691265106,
+   "high": 0.008823776245117182
+  },
+  "contributions": {
+   "duplicate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "label": {
+    "value": 0.0023831725120544434,
+    "low": -0.003928081691265106,
+    "high": 0.008823776245117182
+   }
+  },
+  "baseline": 0.48763924837112427,
+  "baseline_fixed": 0.48763896956674563,
+  "accepted": 106,
+  "n_scored": 10000,
+  "n_scored_fixed": 10000,
+  "n_features": 54,
+  "n_features_fixed": 54,
+  "share_real": 1.0090252171315481,
+  "cv_on_train": null,
+  "label_ceiling": 0.7647646006062037
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.7517272233963013,
+   "low": 0.7417655006051064,
+   "high": 0.7620967328548431
+  },
+  "fixed": {
+   "value": 0.7517272233963013,
+   "low": 0.7417655006051064,
+   "high": 0.7620967328548431
+  },
+  "change": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "contributions": {},
+  "baseline": 0.48763924837112427,
+  "baseline_fixed": 0.48763896956674563,
+  "accepted": 0,
+  "n_scored": 10000,
+  "n_scored_fixed": 10000,
+  "n_features": 54,
+  "n_features_fixed": 54,
+  "share_real": 1.0000010557253833,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Similar patches of land, not copies.",
+ "alone": {
+  "duplicate": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "label": {
+   "value": 0.0023831725120544434,
+   "low": -0.003928081691265106,
+   "high": 0.008823776245117182
+  }
+ },
+ "groups": {
+  "duplicate/near/likely": {
+   "findings": 19,
+   "rows": 38,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      9589,
+      475910
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      9663,
+      481208
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      13907,
+      373604
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      84679,
+      84973
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "2 rows identical except for horiz_fire",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      208630,
+      208917
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      391390,
+      391391
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million. The copies disagree on the target.",
+     "rows": [
+      406893,
+      406894
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      430222,
+      430674
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:elevation",
+     "title": "elevation is one of the strongest columns",
+     "why": "On its own it explains 41% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:wilderness_4",
+     "title": "wilderness_4 is one of the strongest columns",
+     "why": "On its own it explains 16% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:horiz_road",
+     "title": "horiz_road is one of the strongest columns",
+     "why": "On its own it explains 9% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 87,
+   "rows": 87,
+   "examples": [
+    {
+     "id": "Y:277329",
+     "title": "Row 277,330: labelled 3, looks like 4",
+     "why": "Models that never saw this row give its own label 1% and '4' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      277330
+     ]
+    },
+    {
+     "id": "Y:258414",
+     "title": "Row 258,415: labelled 3, looks like 4",
+     "why": "Models that never saw this row give its own label 2% and '4' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      258415
+     ]
+    },
+    {
+     "id": "Y:117912",
+     "title": "Row 117,913: labelled 1, looks like 2",
+     "why": "Models that never saw this row give its own label 3% and '2' 95%. It may be mislabelled, or just unusual.",
+     "rows": [
+      117913
+     ]
+    },
+    {
+     "id": "Y:203492",
+     "title": "Row 203,493: labelled 2, looks like 1",
+     "why": "Models that never saw this row give its own label 3% and '1' 95%. It may be mislabelled, or just unusual.",
+     "rows": [
+      203493
+     ]
+    },
+    {
+     "id": "Y:126163",
+     "title": "Row 126,164: labelled 1, looks like 2",
+     "why": "Models that never saw this row give its own label 4% and '2' 95%. It may be mislabelled, or just unusual.",
+     "rows": [
+      126164
+     ]
+    },
+    {
+     "id": "Y:126521",
+     "title": "Row 126,522: labelled 1, looks like 2",
+     "why": "Models that never saw this row give its own label 5% and '2' 95%. It may be mislabelled, or just unusual.",
+     "rows": [
+      126522
+     ]
+    },
+    {
+     "id": "Y:429322",
+     "title": "Row 429,323: labelled 2, looks like 5",
+     "why": "Models that never saw this row give its own label 4% and '5' 93%. It may be mislabelled, or just unusual.",
+     "rows": [
+      429323
+     ]
+    },
+    {
+     "id": "Y:299662",
+     "title": "Row 299,663: labelled 3, looks like 4",
+     "why": "Models that never saw this row give its own label 6% and '4' 93%. It may be mislabelled, or just unusual.",
+     "rows": [
+      299663
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 425,
+   "rows": 425,
+   "examples": [
+    {
+     "id": "Y:249287",
+     "title": "Row 249,288: labelled 2, looks like 3",
+     "why": "Models that never saw this row give its own label 1% and '3' 71%. It may be mislabelled, or just unusual.",
+     "rows": [
+      249288
+     ]
+    },
+    {
+     "id": "Y:171533",
+     "title": "Row 171,534: labelled 2, looks like 5",
+     "why": "Models that never saw this row give its own label 13% and '5' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      171534
+     ]
+    },
+    {
+     "id": "Y:506777",
+     "title": "Row 506,778: labelled 2, looks like 1",
+     "why": "Models that never saw this row give its own label 14% and '1' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      506778
+     ]
+    },
+    {
+     "id": "Y:540076",
+     "title": "Row 540,077: labelled 2, looks like 1",
+     "why": "Models that never saw this row give its own label 14% and '1' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      540077
+     ]
+    },
+    {
+     "id": "Y:339568",
+     "title": "Row 339,569: labelled 7, looks like 1",
+     "why": "Models that never saw this row give its own label 13% and '1' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      339569
+     ]
+    },
+    {
+     "id": "Y:91135",
+     "title": "Row 91,136: labelled 1, looks like 2",
+     "why": "Models that never saw this row give its own label 13% and '2' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      91136
+     ]
+    },
+    {
+     "id": "Y:370075",
+     "title": "Row 370,076: labelled 7, looks like 1",
+     "why": "Models that never saw this row give its own label 2% and '1' 71%. It may be mislabelled, or just unusual.",
+     "rows": [
+      370076
+     ]
+    },
+    {
+     "id": "Y:478251",
+     "title": "Row 478,252: labelled 2, looks like 1",
+     "why": "Models that never saw this row give its own label 15% and '1' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      478252
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "elevation",
+   0.40782839599235143
+  ],
+  [
+   "wilderness_4",
+   0.1647785796831982
+  ],
+  [
+   "horiz_road",
+   0.09003473113025251
+  ],
+  [
+   "wilderness_1",
+   0.05194464873701932
+  ],
+  [
+   "soil_3",
+   0.041961807377692395
+  ]
+ ]
+}

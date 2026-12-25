@@ -1,0 +1,264 @@
+{
+ "name": "mushroom",
+ "summary": {
+  "rows": 8124,
+  "train_rows": 8124,
+  "test_rows": 0,
+  "features": 21,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 2,
+  "modelled_rows": 8124,
+  "counts": {
+   "leakage": 1,
+   "duplicate": 20,
+   "label": 0,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 0,
+  "drift_auc": null,
+  "notes": [
+   "Ignored 1 constant column(s): veil_type"
+  ],
+  "extra_copies_flagged": 1123,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "fixed": {
+   "value": 0.999500036239624,
+   "low": 0.9990001320838928,
+   "high": 0.9998607575893402
+  },
+  "change": {
+   "value": -0.0004999637603759766,
+   "low": -0.0009998679161071777,
+   "high": -0.00013924241065979329
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.0004999637603759766,
+    "low": -0.0009998679161071777,
+    "high": -0.00013924241065979329
+   }
+  },
+  "baseline": 0.5179714560508728,
+  "baseline_fixed": 0.5010712755320669,
+  "accepted": 20,
+  "n_scored": 8124,
+  "n_scored_fixed": 7001,
+  "n_features": 21,
+  "n_features_fixed": 21,
+  "share_real": 1.034023331116592,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "fixed": {
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "change": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "contributions": {},
+  "baseline": 0.5179714560508728,
+  "baseline_fixed": 0.517971442639094,
+  "accepted": 0,
+  "n_scored": 8124,
+  "n_scored_fixed": 8124,
+  "n_features": 21,
+  "n_features_fixed": 21,
+  "share_real": 1.0000000278236194,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Odour is a real property. Rows describe hypothetical samples built from species descriptions, so near-identical rows are expected.",
+ "alone": {
+  "duplicate": {
+   "value": -0.0004999637603759766,
+   "low": -0.0009998679161071777,
+   "high": -0.00013924241065979329
+  }
+ },
+ "groups": {
+  "duplicate/near/likely": {
+   "findings": 20,
+   "rows": 1143,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "16 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column about 1 in 323 times.",
+     "rows": [
+      16,
+      112,
+      117,
+      120,
+      182,
+      374
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows identical except for spore_print_color",
+     "why": "Coincidence would match every other column about 1 in 265 times.",
+     "rows": [
+      37,
+      61
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "4 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column about 1 in 363 times.",
+     "rows": [
+      253,
+      356,
+      587,
+      720
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "118 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column about 1 in 261 times.",
+     "rows": [
+      2211,
+      2286,
+      2483,
+      2513,
+      2798,
+      2842
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "190 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column about 1 in 271 times.",
+     "rows": [
+      3960,
+      4029,
+      4144,
+      4171,
+      4195,
+      4204
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "192 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column about 1 in 264 times.",
+     "rows": [
+      3985,
+      4284,
+      4292,
+      4358,
+      4381,
+      4420
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "48 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column about 1 in 1,095 times.",
+     "rows": [
+      4077,
+      4327,
+      4397,
+      4534,
+      4558,
+      4648
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "38 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column about 1 in 268 times.",
+     "rows": [
+      4107,
+      4841,
+      4844,
+      4883,
+      5003,
+      5138
+     ]
+    }
+   ]
+  },
+  "leakage/strong column/possible": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:odor",
+     "title": "odor may give the target away",
+     "why": "On its own it explains 95% of the target; all other columns together explain 99%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 2,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:spore_print_color",
+     "title": "spore_print_color is one of the strongest columns",
+     "why": "On its own it explains 76% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:gill_color",
+     "title": "gill_color is one of the strongest columns",
+     "why": "On its own it explains 50% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "odor",
+   0.9536150770366526
+  ],
+  [
+   "spore_print_color",
+   0.7553328094728241
+  ],
+  [
+   "gill_color",
+   0.4978760407153259
+  ],
+  [
+   "stalk_surface_below_ring",
+   0.43160780067991245
+  ],
+  [
+   "stalk_surface_above_ring",
+   0.4156506371028613
+  ]
+ ]
+}

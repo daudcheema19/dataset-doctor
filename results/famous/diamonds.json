@@ -1,0 +1,513 @@
+{
+ "name": "diamonds",
+ "summary": {
+  "rows": 53940,
+  "train_rows": 53940,
+  "test_rows": 0,
+  "features": 9,
+  "task": "regression",
+  "model": "boosted trees",
+  "metric": "r2",
+  "repeats": 2,
+  "modelled_rows": 10000,
+  "counts": {
+   "leakage": 4,
+   "duplicate": 393,
+   "label": 17,
+   "drift": 0
+  },
+  "extra_copies": 345,
+  "expected_copies": 0.1,
+  "likely_label": 3,
+  "drift_auc": null,
+  "notes": [
+   "Models use a random 10,000 of 53,940 rows; the duplicate search used all rows."
+  ],
+  "extra_copies_flagged": 270,
+  "conflicting_groups": 198,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9783777569171822,
+   "low": 0.9764000880924154,
+   "high": 0.9800920578285163
+  },
+  "fixed": {
+   "value": 0.9780705451423299,
+   "low": 0.9759224334586354,
+   "high": 0.9797591536506781
+  },
+  "change": {
+   "value": -0.00030721177485226736,
+   "low": -0.0010201871393935359,
+   "high": 0.00033994777822606557
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.00024845560064928884,
+    "low": -0.000788439135738854,
+    "high": 0.0002770408972125852
+   },
+   "label": {
+    "value": -5.875617420297852e-05,
+    "low": -0.0003439998361309468,
+    "high": 0.0002445652481913085
+   }
+  },
+  "baseline": 0.0,
+  "baseline_fixed": 2.220446049250313e-16,
+  "accepted": 268,
+  "n_scored": 10000,
+  "n_scored_fixed": 9953,
+  "n_features": 9,
+  "n_features_fixed": 9,
+  "share_real": 0.9996859988152015,
+  "cv_on_train": null,
+  "label_ceiling": 0.9781381514391698
+ },
+ "reviewed": {
+  "metric": "r2",
+  "metric_name": "R\u00b2",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9783777569171822,
+   "low": 0.9764000880924154,
+   "high": 0.9800920578285163
+  },
+  "fixed": {
+   "value": 0.9780928924164176,
+   "low": 0.9761201248662734,
+   "high": 0.9797944809215141
+  },
+  "change": {
+   "value": -0.00028486450076459224,
+   "low": -0.0008076716081964558,
+   "high": 0.0001977473480299002
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.00028486450076459224,
+    "low": -0.0008076716081964558,
+    "high": 0.0001977473480299002
+   }
+  },
+  "baseline": 0.0,
+  "baseline_fixed": 2.220446049250313e-16,
+  "accepted": 265,
+  "n_scored": 10000,
+  "n_scored_fixed": 9953,
+  "n_features": 9,
+  "n_features_fixed": 9,
+  "share_real": 0.9997088399662085,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "",
+ "alone": {
+  "duplicate": {
+   "value": -0.00028486450076459224,
+   "low": -0.0008076716081964558,
+   "high": 0.0001977473480299002
+  },
+  "label": {
+   "value": -9.516507431828192e-05,
+   "low": -0.0004152095924793486,
+   "high": 0.00022479420515728025
+  }
+ },
+ "groups": {
+  "duplicate/exact/strong": {
+   "findings": 212,
+   "rows": 429,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "5 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      1005,
+      1006,
+      1007,
+      1008,
+      1009
+     ]
+    },
+    {
+     "id": "D:4",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      2025,
+      2026
+     ]
+    },
+    {
+     "id": "D:5",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million. Their targets differ.",
+     "rows": [
+      2180,
+      2469
+     ]
+    },
+    {
+     "id": "D:6",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      2183,
+      2184
+     ]
+    },
+    {
+     "id": "D:7",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million. Their targets differ.",
+     "rows": [
+      2457,
+      2958
+     ]
+    },
+    {
+     "id": "D:9",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      2820,
+      2821
+     ]
+    },
+    {
+     "id": "D:10",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      3156,
+      3157
+     ]
+    },
+    {
+     "id": "D:11",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      3704,
+      3705
+     ]
+    }
+   ]
+  },
+  "duplicate/exact/possible": {
+   "findings": 128,
+   "rows": 256,
+   "examples": [
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Their targets differ.",
+     "rows": [
+      1048,
+      4850
+     ]
+    },
+    {
+     "id": "D:2",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Their targets differ.",
+     "rows": [
+      1401,
+      26345
+     ]
+    },
+    {
+     "id": "D:3",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Their targets differ.",
+     "rows": [
+      2019,
+      2177
+     ]
+    },
+    {
+     "id": "D:8",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Their targets differ.",
+     "rows": [
+      2800,
+      3098
+     ]
+    },
+    {
+     "id": "D:15",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Their targets differ.",
+     "rows": [
+      4418,
+      4980
+     ]
+    },
+    {
+     "id": "D:16",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Their targets differ.",
+     "rows": [
+      4490,
+      5525
+     ]
+    },
+    {
+     "id": "D:23",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked. Their targets differ.",
+     "rows": [
+      5154,
+      6222
+     ]
+    },
+    {
+     "id": "D:33",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      7051,
+      7712
+     ]
+    }
+   ]
+  },
+  "duplicate/near/likely": {
+   "findings": 53,
+   "rows": 106,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows identical except for cut",
+     "why": "Coincidence would match every other column less than 1 in a million times. Their targets differ.",
+     "rows": [
+      300,
+      659
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows identical except for color",
+     "why": "Coincidence would match every other column about 1 in 773,700 times. Their targets differ.",
+     "rows": [
+      535,
+      51476
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "2 rows identical except for cut",
+     "why": "Coincidence would match every other column about 1 in 820,339 times. Their targets differ.",
+     "rows": [
+      627,
+      973
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "2 rows identical except for color",
+     "why": "Coincidence would match every other column about 1 in 252,027 times. Their targets differ.",
+     "rows": [
+      858,
+      2802
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "2 rows identical except for carat",
+     "why": "Coincidence would match every other column less than 1 in a million times. Their targets differ.",
+     "rows": [
+      1796,
+      4669
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "2 rows identical except for cut",
+     "why": "Coincidence would match every other column less than 1 in a million times. Their targets differ.",
+     "rows": [
+      2033,
+      2754
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "2 rows identical except for color",
+     "why": "Coincidence would match every other column about 1 in 261,801 times. Their targets differ.",
+     "rows": [
+      2523,
+      53876
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "2 rows identical except for table",
+     "why": "Coincidence would match every other column less than 1 in a million times. Their targets differ.",
+     "rows": [
+      4255,
+      6240
+     ]
+    }
+   ]
+  },
+  "leakage/strong column/possible": {
+   "findings": 4,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:y",
+     "title": "y may give the target away",
+     "why": "On its own it explains 87% of the variation in the target; all other columns together explain 9%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    },
+    {
+     "id": "L:x",
+     "title": "x may give the target away",
+     "why": "On its own it explains 87% of the variation in the target; all other columns together explain 9%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    },
+    {
+     "id": "L:carat",
+     "title": "carat may give the target away",
+     "why": "On its own it explains 87% of the variation in the target; all other columns together explain 9%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    },
+    {
+     "id": "L:z",
+     "title": "z may give the target away",
+     "why": "On its own it explains 85% of the variation in the target; all other columns together explain 9%. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 3,
+   "rows": 3,
+   "examples": [
+    {
+     "id": "Y:46679",
+     "title": "Row 46,680: price is 1789, expected about 680.1",
+     "why": "The miss is 6.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      46680
+     ]
+    },
+    {
+     "id": "Y:19502",
+     "title": "Row 19,503: price is 8133, expected about 5580",
+     "why": "The miss is 6.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      19503
+     ]
+    },
+    {
+     "id": "Y:21535",
+     "title": "Row 21,536: price is 9636, expected about 6583",
+     "why": "The miss is 6.1 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      21536
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 14,
+   "rows": 14,
+   "examples": [
+    {
+     "id": "Y:14238",
+     "title": "Row 14,239: price is 5768, expected about 3782",
+     "why": "The miss is 5.8 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      14239
+     ]
+    },
+    {
+     "id": "Y:26507",
+     "title": "Row 26,508: price is 1.613e+04, expected about 1.086e+04",
+     "why": "The miss is 5.5 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      26508
+     ]
+    },
+    {
+     "id": "Y:48187",
+     "title": "Row 48,188: price is 1945, expected about 924.7",
+     "why": "The miss is 5.3 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      48188
+     ]
+    },
+    {
+     "id": "Y:5244",
+     "title": "Row 5,245: price is 3788, expected about 5965",
+     "why": "The miss is 5.3 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      5245
+     ]
+    },
+    {
+     "id": "Y:34282",
+     "title": "Row 34,283: price is 468, expected about 1724",
+     "why": "The miss is 5.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      34283
+     ]
+    },
+    {
+     "id": "Y:3549",
+     "title": "Row 3,550: price is 3415, expected about 5552",
+     "why": "The miss is 5.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      3550
+     ]
+    },
+    {
+     "id": "Y:27069",
+     "title": "Row 27,070: price is 1.719e+04, expected about 1.16e+04",
+     "why": "The miss is 5.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      27070
+     ]
+    },
+    {
+     "id": "Y:6348",
+     "title": "Row 6,349: price is 4032, expected about 6504",
+     "why": "The miss is 5.2 times the usual spread for similar rows. It may be a wrong value, or just unusual.",
+     "rows": [
+      6349
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "y",
+   0.8749636851354942
+  ],
+  [
+   "x",
+   0.8673091129934282
+  ],
+  [
+   "carat",
+   0.867148628917635
+  ],
+  [
+   "z",
+   0.8510452872435774
+  ],
+  [
+   "clarity",
+   0.030021142355742714
+  ]
+ ]
+}

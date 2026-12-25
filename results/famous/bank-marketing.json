@@ -1,0 +1,330 @@
+{
+ "name": "bank-marketing",
+ "summary": {
+  "rows": 45211,
+  "train_rows": 45211,
+  "test_rows": 0,
+  "features": 16,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "auc",
+  "repeats": 2,
+  "modelled_rows": 10000,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 1,
+   "label": 136,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 85,
+  "drift_auc": null,
+  "notes": [
+   "Models use a random 10,000 of 45,211 rows; the duplicate search used all rows."
+  ],
+  "extra_copies_flagged": 1,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "auc",
+  "metric_name": "ROC AUC",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9171251058578491,
+   "low": 0.9093589782714844,
+   "high": 0.9237588673830033
+  },
+  "fixed": {
+   "value": 0.9177297353744507,
+   "low": 0.9088920846581459,
+   "high": 0.9257874399423599
+  },
+  "change": {
+   "value": 0.0006046295166015625,
+   "low": -0.0034257352352142336,
+   "high": 0.00544808804988861
+  },
+  "contributions": {
+   "duplicate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "label": {
+    "value": 0.0006046295166015625,
+    "low": -0.0034257352352142336,
+    "high": 0.00544808804988861
+   }
+  },
+  "baseline": 0.5,
+  "baseline_fixed": 0.5,
+  "accepted": 86,
+  "n_scored": 10000,
+  "n_scored_fixed": 10000,
+  "n_features": 16,
+  "n_features_fixed": 16,
+  "share_real": 1.001449516003977,
+  "cv_on_train": null,
+  "label_ceiling": 0.9385370350518969
+ },
+ "reviewed": {
+  "metric": "auc",
+  "metric_name": "ROC AUC",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9171251058578491,
+   "low": 0.9093589782714844,
+   "high": 0.9237588673830033
+  },
+  "fixed": {
+   "value": 0.7748647928237915,
+   "low": 0.7587556630373001,
+   "high": 0.7921729952096939
+  },
+  "change": {
+   "value": -0.14226031303405762,
+   "low": -0.1566330000758171,
+   "high": -0.1258610650897026
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.14226031303405762,
+    "low": -0.1566330000758171,
+    "high": -0.1258610650897026
+   },
+   "duplicate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "baseline": 0.5,
+  "baseline_fixed": 0.5,
+  "accepted": 2,
+  "n_scored": 10000,
+  "n_scored_fixed": 10000,
+  "n_features": 16,
+  "n_features_fixed": 15,
+  "share_real": 0.6589504898260953,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Call length is only known once the call is over. The tool missed it and only lists it as a strong column.",
+ "alone": {
+  "duplicate": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "label": {
+   "value": 0.0006046295166015625,
+   "low": -0.0034257352352142336,
+   "high": 0.00544808804988861
+  }
+ },
+ "groups": {
+  "duplicate/near/likely": {
+   "findings": 1,
+   "rows": 2,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      1611,
+      2007
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:duration",
+     "title": "duration is one of the strongest columns",
+     "why": "On its own it explains 14% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:month",
+     "title": "month is one of the strongest columns",
+     "why": "On its own it explains 7% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:poutcome",
+     "title": "poutcome is one of the strongest columns",
+     "why": "On its own it explains 7% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 85,
+   "rows": 85,
+   "examples": [
+    {
+     "id": "Y:44124",
+     "title": "Row 44,125: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 0% and 'no' 99.6%. It may be mislabelled, or just unusual.",
+     "rows": [
+      44125
+     ]
+    },
+    {
+     "id": "Y:43826",
+     "title": "Row 43,827: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 1% and 'no' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      43827
+     ]
+    },
+    {
+     "id": "Y:8160",
+     "title": "Row 8,161: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 1% and 'no' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      8161
+     ]
+    },
+    {
+     "id": "Y:41070",
+     "title": "Row 41,071: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 1% and 'no' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      41071
+     ]
+    },
+    {
+     "id": "Y:29515",
+     "title": "Row 29,516: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 1% and 'no' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      29516
+     ]
+    },
+    {
+     "id": "Y:17110",
+     "title": "Row 17,111: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 1% and 'no' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      17111
+     ]
+    },
+    {
+     "id": "Y:5669",
+     "title": "Row 5,670: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 2% and 'no' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      5670
+     ]
+    },
+    {
+     "id": "Y:37876",
+     "title": "Row 37,877: labelled yes, looks like no",
+     "why": "Models that never saw this row give its own label 2% and 'no' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      37877
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 51,
+   "rows": 51,
+   "examples": [
+    {
+     "id": "Y:11216",
+     "title": "Row 11,217: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 15% and 'yes' 85%. It may be mislabelled, or just unusual.",
+     "rows": [
+      11217
+     ]
+    },
+    {
+     "id": "Y:42028",
+     "title": "Row 42,029: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 16% and 'yes' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      42029
+     ]
+    },
+    {
+     "id": "Y:44028",
+     "title": "Row 44,029: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 16% and 'yes' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      44029
+     ]
+    },
+    {
+     "id": "Y:40398",
+     "title": "Row 40,399: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 17% and 'yes' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      40399
+     ]
+    },
+    {
+     "id": "Y:14972",
+     "title": "Row 14,973: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 17% and 'yes' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      14973
+     ]
+    },
+    {
+     "id": "Y:43273",
+     "title": "Row 43,274: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 17% and 'yes' 83%. It may be mislabelled, or just unusual.",
+     "rows": [
+      43274
+     ]
+    },
+    {
+     "id": "Y:40499",
+     "title": "Row 40,500: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 19% and 'yes' 81%. It may be mislabelled, or just unusual.",
+     "rows": [
+      40500
+     ]
+    },
+    {
+     "id": "Y:26886",
+     "title": "Row 26,887: labelled no, looks like yes",
+     "why": "Models that never saw this row give its own label 19% and 'yes' 81%. It may be mislabelled, or just unusual.",
+     "rows": [
+      26887
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "duration",
+   0.1353808631395068
+  ],
+  [
+   "month",
+   0.07191764304925508
+  ],
+  [
+   "poutcome",
+   0.0706466301026848
+  ],
+  [
+   "pdays",
+   0.042386040656393065
+  ],
+  [
+   "contact",
+   0.03425217182086726
+  ]
+ ]
+}

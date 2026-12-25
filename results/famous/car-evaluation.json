@@ -1,0 +1,140 @@
+{
+ "name": "car-evaluation",
+ "summary": {
+  "rows": 1728,
+  "train_rows": 1728,
+  "test_rows": 0,
+  "features": 6,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 3,
+  "modelled_rows": 1728,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 0,
+   "label": 0,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 0,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 0,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9920910000801086,
+   "low": 0.9855324029922485,
+   "high": 0.9971209600567817
+  },
+  "fixed": {
+   "value": 0.9920910000801086,
+   "low": 0.9855324029922485,
+   "high": 0.9971209600567817
+  },
+  "change": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "contributions": {},
+  "baseline": 0.7002314925193787,
+  "baseline_fixed": 0.7002314814814815,
+  "accepted": 0,
+  "n_scored": 1728,
+  "n_scored_fixed": 1728,
+  "n_features": 6,
+  "n_features_fixed": 6,
+  "share_real": 1.000000037819214,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9920910000801086,
+   "low": 0.9855324029922485,
+   "high": 0.9971209600567817
+  },
+  "fixed": {
+   "value": 0.9920910000801086,
+   "low": 0.9855324029922485,
+   "high": 0.9971209600567817
+  },
+  "change": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "contributions": {},
+  "baseline": 0.7002314925193787,
+  "baseline_fixed": 0.7002314814814815,
+  "accepted": 0,
+  "n_scored": 1728,
+  "n_scored_fixed": 1728,
+  "n_features": 6,
+  "n_features_fixed": 6,
+  "share_real": 1.000000037819214,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "",
+ "alone": {},
+ "groups": {
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:safety",
+     "title": "safety is one of the strongest columns",
+     "why": "On its own it explains 22% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:persons",
+     "title": "persons is one of the strongest columns",
+     "why": "On its own it explains 18% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:buying",
+     "title": "buying is one of the strongest columns",
+     "why": "On its own it explains 8% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "safety",
+   0.21592094133626505
+  ],
+  [
+   "persons",
+   0.179490272059473
+  ],
+  [
+   "buying",
+   0.07661189921430034
+  ],
+  [
+   "maint",
+   0.056462542887140366
+  ],
+  [
+   "lug_boot",
+   0.020529803986696682
+  ]
+ ]
+}

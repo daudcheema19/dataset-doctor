@@ -1,0 +1,401 @@
+{
+ "name": "credit-card-fraud",
+ "summary": {
+  "rows": 284807,
+  "train_rows": 284807,
+  "test_rows": 0,
+  "features": 30,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "auc",
+  "repeats": 2,
+  "modelled_rows": 10000,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 5229,
+   "label": 19,
+   "drift": 0
+  },
+  "extra_copies": 1081,
+  "expected_copies": 0.0,
+  "likely_label": 19,
+  "drift_auc": null,
+  "notes": [
+   "Models use a random 10,000 of 284,807 rows; the duplicate search used all rows.",
+   "Rare classes were sampled more heavily so the model can learn them; scores are weighted back to the true class shares."
+  ],
+  "extra_copies_flagged": 7687,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "auc",
+  "metric_name": "ROC AUC",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9806528687477112,
+   "low": 0.9721945315599442,
+   "high": 0.9881670787930489
+  },
+  "fixed": {
+   "value": 0.978526771068573,
+   "low": 0.9692218825221062,
+   "high": 0.9866690635681152
+  },
+  "change": {
+   "value": -0.0021260976791381836,
+   "low": -0.006916581094264984,
+   "high": 0.00382518172264099
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.0021708309650421143,
+    "low": -0.006181059032678604,
+    "high": 0.0009182490408420554
+   },
+   "label": {
+    "value": 4.4733285903930664e-05,
+    "low": -0.004627194255590439,
+    "high": 0.005878234654664992
+   }
+  },
+  "baseline": 0.5,
+  "baseline_fixed": 0.5,
+  "accepted": 5248,
+  "n_scored": 10000,
+  "n_scored_fixed": 9726,
+  "n_features": 30,
+  "n_features_fixed": 30,
+  "share_real": 0.9955766462297885,
+  "cv_on_train": null,
+  "label_ceiling": 0.9929190420209998
+ },
+ "reviewed": {
+  "metric": "auc",
+  "metric_name": "ROC AUC",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9806528687477112,
+   "low": 0.9722523704171181,
+   "high": 0.9884703800082206
+  },
+  "fixed": {
+   "value": 0.9782456159591675,
+   "low": 0.9692751437425613,
+   "high": 0.9866807132959365
+  },
+  "change": {
+   "value": -0.002407252788543701,
+   "low": -0.006532381474971771,
+   "high": 0.0009316265583038304
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.002407252788543701,
+    "low": -0.006532381474971771,
+    "high": 0.0009316265583038304
+   }
+  },
+  "baseline": 0.5,
+  "baseline_fixed": 0.5,
+  "accepted": 773,
+  "n_scored": 10000,
+  "n_scored_fixed": 9933,
+  "n_features": 30,
+  "n_features_fixed": 30,
+  "share_real": 0.9949917020264218,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "The V columns are anonymised, so nothing can be said against them; V11 is treated as a false alarm.",
+ "alone": {
+  "duplicate": {
+   "value": -0.0013676881790161133,
+   "low": -0.006453371047973633,
+   "high": 0.002583484351634979
+  },
+  "label": {
+   "value": 0.0008478760719299316,
+   "low": -0.004212275147438049,
+   "high": 0.0057658374309539785
+  }
+ },
+ "groups": {
+  "duplicate/exact/strong": {
+   "findings": 773,
+   "rows": 1854,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      33,
+      34
+     ]
+    },
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      35,
+      36
+     ]
+    },
+    {
+     "id": "D:2",
+     "title": "4 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      113,
+      114,
+      115,
+      116
+     ]
+    },
+    {
+     "id": "D:3",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      221,
+      222
+     ]
+    },
+    {
+     "id": "D:4",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      223,
+      224
+     ]
+    },
+    {
+     "id": "D:5",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      1178,
+      1179
+     ]
+    },
+    {
+     "id": "D:6",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      1180,
+      1181
+     ]
+    },
+    {
+     "id": "D:7",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      1382,
+      1383
+     ]
+    }
+   ]
+  },
+  "duplicate/near/likely": {
+   "findings": 4456,
+   "rows": 11062,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows identical except for Time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      227,
+      66194
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows identical except for Time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      232,
+      33399
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "2 rows identical except for Time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      287,
+      143650
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "2 rows identical except for Time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      336,
+      19425
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "2 rows identical except for Time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      357,
+      24336
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "2 rows identical except for Time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      431,
+      123702
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "4 rows identical except for one column at a time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      444,
+      91022,
+      93877,
+      139664
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "2 rows identical except for Time",
+     "why": "Coincidence would match every other column less than 1 in a million times.",
+     "rows": [
+      491,
+      75483
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:V14",
+     "title": "V14 is one of the strongest columns",
+     "why": "On its own it explains 68% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:V17",
+     "title": "V17 is one of the strongest columns",
+     "why": "On its own it explains 63% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:V10",
+     "title": "V10 is one of the strongest columns",
+     "why": "On its own it explains 61% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 19,
+   "rows": 19,
+   "examples": [
+    {
+     "id": "Y:13725",
+     "title": "Row 13,726: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 0% and '1' 100.0%. It may be mislabelled, or just unusual.",
+     "rows": [
+      13726
+     ]
+    },
+    {
+     "id": "Y:120085",
+     "title": "Row 120,086: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 0% and '1' 100.0%. It may be mislabelled, or just unusual.",
+     "rows": [
+      120086
+     ]
+    },
+    {
+     "id": "Y:72757",
+     "title": "Row 72,758: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 100.0%. It may be mislabelled, or just unusual.",
+     "rows": [
+      72758
+     ]
+    },
+    {
+     "id": "Y:95534",
+     "title": "Row 95,535: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 100.0%. It may be mislabelled, or just unusual.",
+     "rows": [
+      95535
+     ]
+    },
+    {
+     "id": "Y:68633",
+     "title": "Row 68,634: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 100.0%. It may be mislabelled, or just unusual.",
+     "rows": [
+      68634
+     ]
+    },
+    {
+     "id": "Y:50537",
+     "title": "Row 50,538: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 99.9%. It may be mislabelled, or just unusual.",
+     "rows": [
+      50538
+     ]
+    },
+    {
+     "id": "Y:100623",
+     "title": "Row 100,624: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 99.9%. It may be mislabelled, or just unusual.",
+     "rows": [
+      100624
+     ]
+    },
+    {
+     "id": "Y:219025",
+     "title": "Row 219,026: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 99.9%. It may be mislabelled, or just unusual.",
+     "rows": [
+      219026
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "V14",
+   0.680386500463456
+  ],
+  [
+   "V17",
+   0.6254434470860966
+  ],
+  [
+   "V10",
+   0.6060397543286744
+  ],
+  [
+   "V12",
+   0.5715909602744662
+  ],
+  [
+   "V11",
+   0.5529914168981251
+  ]
+ ]
+}

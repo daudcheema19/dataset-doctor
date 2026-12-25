@@ -147,7 +147,7 @@ def read_table(source, max_rows: int = 200_000, seed: int = 0) -> Table:
         raise DoctorError("The file has a header but no rows.")
     if total > max_rows:
         kept, keys = _thin(kept, keys, max_rows)
-        notes.append(f"The file has {total:,} rows; a random {max_rows:,} were read.")
+        notes.append(f"The file has {total:,} rows; a random {max_rows:,} were read, so copied rows are undercounted.")
     text = pd.concat(kept)
     bad = sum(str(w.message).count("Skipping line") for w in caught)
     if bad:

@@ -1,0 +1,316 @@
+{
+ "name": "titanic",
+ "summary": {
+  "rows": 1309,
+  "train_rows": 1309,
+  "test_rows": 0,
+  "features": 13,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 3,
+  "modelled_rows": 1309,
+  "counts": {
+   "leakage": 1,
+   "duplicate": 0,
+   "label": 105,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 53,
+  "drift_auc": null,
+  "notes": [
+   "name: nearly every value is different text, so the model cannot use it."
+  ],
+  "extra_copies_flagged": 0,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9686784148216248,
+   "low": 0.9595111012458801,
+   "high": 0.9778456687927246
+  },
+  "fixed": {
+   "value": 0.8148713707923889,
+   "low": 0.7883880734443665,
+   "high": 0.8372994899749756
+  },
+  "change": {
+   "value": -0.15380704402923584,
+   "low": -0.17652787417173385,
+   "high": -0.1321619749069214
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.1552075743675232,
+    "low": -0.17685255482792855,
+    "high": -0.13559012413024904
+   },
+   "label": {
+    "value": 0.0014005303382873535,
+    "low": -0.006493508815765381,
+    "high": 0.009167313575744629
+   }
+  },
+  "baseline": 0.6180290579795837,
+  "baseline_fixed": 0.6180290297937356,
+  "accepted": 54,
+  "n_scored": 1309,
+  "n_scored_fixed": 1309,
+  "n_features": 13,
+  "n_features_fixed": 12,
+  "share_real": 0.5613651847857971,
+  "cv_on_train": null,
+  "label_ceiling": 0.8553603259485613
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9686784148216248,
+   "low": 0.9595111012458801,
+   "high": 0.9778456687927246
+  },
+  "fixed": {
+   "value": 0.7998471856117249,
+   "low": 0.777673815190792,
+   "high": 0.8212566629052162
+  },
+  "change": {
+   "value": -0.1688312292098999,
+   "low": -0.19098544120788574,
+   "high": -0.14744084924459458
+  },
+  "contributions": {
+   "leakage": {
+    "value": -0.1688312292098999,
+    "low": -0.19098544120788574,
+    "high": -0.14744084924459458
+   }
+  },
+  "baseline": 0.6180290579795837,
+  "baseline_fixed": 0.6180290297937356,
+  "accepted": 2,
+  "n_scored": 1309,
+  "n_scored_fixed": 1309,
+  "n_features": 13,
+  "n_features_fixed": 11,
+  "share_real": 0.518518435212456,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Lifeboat and body numbers were recorded after the sinking. The tool missed body.",
+ "alone": {
+  "leakage": {
+   "value": -0.15991854667663574,
+   "low": -0.18029028326272964,
+   "high": -0.13827353715896606
+  },
+  "label": {
+   "value": -0.0033104419708251953,
+   "low": -0.009167313575744629,
+   "high": 0.0015279054641723633
+  }
+ },
+ "groups": {
+  "leakage/strong column/likely": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:boat",
+     "title": "boat may give the target away",
+     "why": "On its own it explains 81% of the target; all other columns together explain 38%. Just whether it is filled in gives most of this away, which often means it is recorded after the outcome. It could also be a legitimately strong feature: ask whether its value is known before the outcome.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 2,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:sex",
+     "title": "sex is one of the strongest columns",
+     "why": "On its own it explains 21% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:ticket",
+     "title": "ticket is one of the strongest columns",
+     "why": "On its own it explains 8% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 53,
+   "rows": 53,
+   "examples": [
+    {
+     "id": "Y:4",
+     "title": "Row 5: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 2% and '1' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      5
+     ]
+    },
+    {
+     "id": "Y:2",
+     "title": "Row 3: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 3% and '1' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      3
+     ]
+    },
+    {
+     "id": "Y:887",
+     "title": "Row 888: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 3% and '0' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      888
+     ]
+    },
+    {
+     "id": "Y:874",
+     "title": "Row 875: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 3% and '0' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      875
+     ]
+    },
+    {
+     "id": "Y:1190",
+     "title": "Row 1,191: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 3% and '0' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      1191
+     ]
+    },
+    {
+     "id": "Y:985",
+     "title": "Row 986: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 4% and '0' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      986
+     ]
+    },
+    {
+     "id": "Y:596",
+     "title": "Row 597: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 4% and '0' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      597
+     ]
+    },
+    {
+     "id": "Y:454",
+     "title": "Row 455: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 4% and '0' 96%. It may be mislabelled, or just unusual.",
+     "rows": [
+      455
+     ]
+    }
+   ]
+  },
+  "label/label/possible": {
+   "findings": 52,
+   "rows": 52,
+   "examples": [
+    {
+     "id": "Y:681",
+     "title": "Row 682: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 15% and '1' 85%. It may be mislabelled, or just unusual.",
+     "rows": [
+      682
+     ]
+    },
+    {
+     "id": "Y:725",
+     "title": "Row 726: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 15% and '0' 85%. It may be mislabelled, or just unusual.",
+     "rows": [
+      726
+     ]
+    },
+    {
+     "id": "Y:646",
+     "title": "Row 647: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 16% and '0' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      647
+     ]
+    },
+    {
+     "id": "Y:946",
+     "title": "Row 947: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 16% and '1' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      947
+     ]
+    },
+    {
+     "id": "Y:687",
+     "title": "Row 688: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 16% and '1' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      688
+     ]
+    },
+    {
+     "id": "Y:524",
+     "title": "Row 525: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 16% and '0' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      525
+     ]
+    },
+    {
+     "id": "Y:645",
+     "title": "Row 646: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 16% and '0' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      646
+     ]
+    },
+    {
+     "id": "Y:679",
+     "title": "Row 680: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 16% and '1' 84%. It may be mislabelled, or just unusual.",
+     "rows": [
+      680
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "boat",
+   0.8084554484558951
+  ],
+  [
+   "sex",
+   0.21353212880504213
+  ],
+  [
+   "ticket",
+   0.07958215919701561
+  ],
+  [
+   "pclass",
+   0.07222134897771304
+  ],
+  [
+   "body",
+   0.07114422092706718
+  ]
+ ]
+}

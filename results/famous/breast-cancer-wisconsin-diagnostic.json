@@ -1,0 +1,210 @@
+{
+ "name": "breast-cancer-wisconsin-diagnostic",
+ "summary": {
+  "rows": 569,
+  "train_rows": 569,
+  "test_rows": 0,
+  "features": 31,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 5,
+  "modelled_rows": 569,
+  "counts": {
+   "leakage": 1,
+   "duplicate": 0,
+   "label": 3,
+   "drift": 0
+  },
+  "extra_copies": 0,
+  "expected_copies": 0.0,
+  "likely_label": 3,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 0,
+  "conflicting_groups": 0,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9630931615829468,
+   "low": 0.9437609910964966,
+   "high": 0.9789103865623474
+  },
+  "fixed": {
+   "value": 0.9644991755485535,
+   "low": 0.9507469445466995,
+   "high": 0.9789103865623474
+  },
+  "change": {
+   "value": 0.0014060139656066895,
+   "low": -0.012302279472351074,
+   "high": 0.014059722423553467
+  },
+  "contributions": {
+   "leakage": {
+    "value": 0.002284705638885498,
+    "low": -0.006151139736175537,
+    "high": 0.011467523872852286
+   },
+   "label": {
+    "value": -0.0008786916732788086,
+    "low": -0.012302309274673462,
+    "high": 0.00966605544090271
+   }
+  },
+  "baseline": 0.6274164915084839,
+  "baseline_fixed": 0.6274165202108963,
+  "accepted": 4,
+  "n_scored": 569,
+  "n_scored_fixed": 569,
+  "n_features": 31,
+  "n_features_fixed": 30,
+  "share_real": 1.0041885105178217,
+  "cv_on_train": null,
+  "label_ceiling": 0.9697715289982426
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9630931615829468,
+   "low": 0.9437609910964966,
+   "high": 0.9789103865623474
+  },
+  "fixed": {
+   "value": 0.9673110842704773,
+   "low": 0.9490333795547485,
+   "high": 0.982425332069397
+  },
+  "change": {
+   "value": 0.004217922687530518,
+   "low": -0.007029891014099121,
+   "high": 0.015861161053180653
+  },
+  "contributions": {
+   "leakage": {
+    "value": 0.004217922687530518,
+    "low": -0.007029891014099121,
+    "high": 0.015861161053180653
+   }
+  },
+  "baseline": 0.6274164915084839,
+  "baseline_fixed": 0.6274165202108963,
+  "accepted": 1,
+  "n_scored": 569,
+  "n_scored_fixed": 569,
+  "n_features": 31,
+  "n_features_fixed": 30,
+  "share_real": 1.0125653474344298,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Sample number.",
+ "alone": {
+  "leakage": {
+   "value": 0.004217922687530518,
+   "low": -0.007029891014099121,
+   "high": 0.015861161053180653
+  },
+  "label": {
+   "value": 0.001054525375366211,
+   "low": -0.010544836521148682,
+   "high": 0.014059722423553467
+  }
+ },
+ "groups": {
+  "leakage/identifier/strong": {
+   "findings": 1,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:id",
+     "title": "id looks like a row identifier",
+     "why": "It is flagged because every value is a different whole number and the name looks like an identifier. An identifier should carry no information about the target; if the file is ordered by outcome or date, a model can still exploit it.",
+     "rows": []
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:radius_worst",
+     "title": "radius_worst is one of the strongest columns",
+     "why": "On its own it explains 33% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:concave_points_worst",
+     "title": "concave_points_worst is one of the strongest columns",
+     "why": "On its own it explains 31% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:perimeter_worst",
+     "title": "perimeter_worst is one of the strongest columns",
+     "why": "On its own it explains 28% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 3,
+   "rows": 3,
+   "examples": [
+    {
+     "id": "Y:297",
+     "title": "Row 298: labelled M, looks like B",
+     "why": "Models that never saw this row give its own label 1% and 'B' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      298
+     ]
+    },
+    {
+     "id": "Y:135",
+     "title": "Row 136: labelled M, looks like B",
+     "why": "Models that never saw this row give its own label 2% and 'B' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      136
+     ]
+    },
+    {
+     "id": "Y:40",
+     "title": "Row 41: labelled M, looks like B",
+     "why": "Models that never saw this row give its own label 3% and 'B' 97%. It may be mislabelled, or just unusual.",
+     "rows": [
+      41
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "radius_worst",
+   0.3265820936277002
+  ],
+  [
+   "concave_points_worst",
+   0.3119664027150256
+  ],
+  [
+   "perimeter_worst",
+   0.276761540925071
+  ],
+  [
+   "area_worst",
+   0.24776623326901215
+  ],
+  [
+   "concave_points_mean",
+   0.24748417678777612
+  ]
+ ]
+}

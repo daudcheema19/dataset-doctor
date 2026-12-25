@@ -1,0 +1,484 @@
+{
+ "name": "spambase",
+ "summary": {
+  "rows": 4601,
+  "train_rows": 4601,
+  "test_rows": 0,
+  "features": 57,
+  "task": "classification",
+  "model": "boosted trees",
+  "metric": "accuracy",
+  "repeats": 2,
+  "modelled_rows": 4601,
+  "counts": {
+   "leakage": 0,
+   "duplicate": 440,
+   "label": 28,
+   "drift": 0
+  },
+  "extra_copies": 394,
+  "expected_copies": 3.9,
+  "likely_label": 28,
+  "drift_auc": null,
+  "notes": [],
+  "extra_copies_flagged": 705,
+  "conflicting_groups": 3,
+  "cross_groups": 0
+ },
+ "result": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9567485451698303,
+   "low": 0.9501794010400773,
+   "high": 0.9636633232235908
+  },
+  "fixed": {
+   "value": 0.9491786956787109,
+   "low": 0.9422484636306763,
+   "high": 0.9563655257225037
+  },
+  "change": {
+   "value": -0.007569849491119385,
+   "low": -0.012442824244499206,
+   "high": -0.002659055590629578
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.00819242000579834,
+    "low": -0.012978272140026092,
+    "high": -0.0034371405839920075
+   },
+   "label": {
+    "value": 0.0006225705146789551,
+    "low": -0.002347373962402344,
+    "high": 0.003750957548618315
+   }
+  },
+  "baseline": 0.6059552431106567,
+  "baseline_fixed": 0.6324435318275154,
+  "accepted": 458,
+  "n_scored": 4601,
+  "n_scored_fixed": 3896,
+  "n_features": 57,
+  "n_features_fixed": 57,
+  "share_real": 0.9029110932048725,
+  "cv_on_train": null,
+  "label_ceiling": 0.9563655030800822
+ },
+ "reviewed": {
+  "metric": "accuracy",
+  "metric_name": "accuracy",
+  "lower_is_better": false,
+  "given": {
+   "value": 0.9567485451698303,
+   "low": 0.9501794010400773,
+   "high": 0.9636633232235908
+  },
+  "fixed": {
+   "value": 0.9495636224746704,
+   "low": 0.9427617788314819,
+   "high": 0.9563655257225037
+  },
+  "change": {
+   "value": -0.007184922695159912,
+   "low": -0.012234991788864136,
+   "high": -0.0018282398581504836
+  },
+  "contributions": {
+   "duplicate": {
+    "value": -0.007184922695159912,
+    "low": -0.012234991788864136,
+    "high": -0.0018282398581504836
+   }
+  },
+  "baseline": 0.6059552431106567,
+  "baseline_fixed": 0.6324435318275154,
+  "accepted": 430,
+  "n_scored": 4601,
+  "n_scored_fixed": 3896,
+  "n_features": 57,
+  "n_features_fixed": 57,
+  "share_real": 0.9040083969267507,
+  "cv_on_train": null,
+  "label_ceiling": null
+ },
+ "review": "Repeated messages, a real effect of bulk mail.",
+ "alone": {
+  "duplicate": {
+   "value": -0.007184922695159912,
+   "low": -0.012234991788864136,
+   "high": -0.0018282398581504836
+  },
+  "label": {
+   "value": 0.0016300678253173828,
+   "low": -0.0019561052322387695,
+   "high": 0.005216240882873535
+  }
+ },
+ "groups": {
+  "duplicate/exact/strong": {
+   "findings": 173,
+   "rows": 548,
+   "examples": [
+    {
+     "id": "D:0",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      25,
+      27
+     ]
+    },
+    {
+     "id": "D:1",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million. The copies disagree on the target.",
+     "rows": [
+      64,
+      3109
+     ]
+    },
+    {
+     "id": "D:2",
+     "title": "3 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      102,
+      104,
+      106
+     ]
+    },
+    {
+     "id": "D:3",
+     "title": "4 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      103,
+      105,
+      107,
+      109
+     ]
+    },
+    {
+     "id": "D:4",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      117,
+      121
+     ]
+    },
+    {
+     "id": "D:5",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      118,
+      122
+     ]
+    },
+    {
+     "id": "D:6",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      123,
+      143
+     ]
+    },
+    {
+     "id": "D:7",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same. Chance of this many copies by coincidence, given how common these values are: less than 1 in a million.",
+     "rows": [
+      136,
+      137
+     ]
+    }
+   ]
+  },
+  "duplicate/exact/possible": {
+   "findings": 10,
+   "rows": 29,
+   "examples": [
+    {
+     "id": "D:110",
+     "title": "3 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      1821,
+      2191,
+      2935
+     ]
+    },
+    {
+     "id": "D:131",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      2249,
+      4542
+     ]
+    },
+    {
+     "id": "D:132",
+     "title": "7 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      2255,
+      2752,
+      3192,
+      3594,
+      3611,
+      3625
+     ]
+    },
+    {
+     "id": "D:150",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      2592,
+      3639
+     ]
+    },
+    {
+     "id": "D:151",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      2593,
+      3229
+     ]
+    },
+    {
+     "id": "D:161",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      3030,
+      3200
+     ]
+    },
+    {
+     "id": "D:163",
+     "title": "5 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      3050,
+      3539,
+      3607,
+      3640,
+      4538
+     ]
+    },
+    {
+     "id": "D:165",
+     "title": "2 identical rows",
+     "why": "Every feature value is the same, but these values are common enough that different records could coincide. Left unticked.",
+     "rows": [
+      3147,
+      3900
+     ]
+    }
+   ]
+  },
+  "duplicate/near/likely": {
+   "findings": 257,
+   "rows": 587,
+   "examples": [
+    {
+     "id": "N:0",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "N:1",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 3,756.",
+     "rows": [
+      6,
+      8
+     ]
+    },
+    {
+     "id": "N:2",
+     "title": "3 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 8,182.",
+     "rows": [
+      10,
+      53,
+      1153
+     ]
+    },
+    {
+     "id": "N:3",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 34,820.",
+     "rows": [
+      17,
+      1232
+     ]
+    },
+    {
+     "id": "N:4",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      20,
+      1229
+     ]
+    },
+    {
+     "id": "N:5",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: less than 1 in a million.",
+     "rows": [
+      22,
+      26
+     ]
+    },
+    {
+     "id": "N:6",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 842.",
+     "rows": [
+      23,
+      37
+     ]
+    },
+    {
+     "id": "N:7",
+     "title": "2 rows with almost the same numbers",
+     "why": "Every number differs by less than a quarter of its spread, and the rows are far closer to each other than to their other neighbours. Chance: about 1 in 29,753.",
+     "rows": [
+      31,
+      1220
+     ]
+    }
+   ]
+  },
+  "leakage/strongest column/info": {
+   "findings": 3,
+   "rows": 0,
+   "examples": [
+    {
+     "id": "L:char_freq_!",
+     "title": "char_freq_! is one of the strongest columns",
+     "why": "On its own it explains 23% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:char_freq_$",
+     "title": "char_freq_$ is one of the strongest columns",
+     "why": "On its own it explains 22% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    },
+    {
+     "id": "L:word_freq_remove",
+     "title": "word_freq_remove is one of the strongest columns",
+     "why": "On its own it explains 22% of the target. Nothing about it looks wrong. If its value is only known after the outcome, tick it to see the score without it.",
+     "rows": []
+    }
+   ]
+  },
+  "label/label/likely": {
+   "findings": 28,
+   "rows": 28,
+   "examples": [
+    {
+     "id": "Y:250",
+     "title": "Row 251: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 100.0%. It may be mislabelled, or just unusual.",
+     "rows": [
+      251
+     ]
+    },
+    {
+     "id": "Y:2917",
+     "title": "Row 2,918: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 0% and '1' 99.9%. It may be mislabelled, or just unusual.",
+     "rows": [
+      2918
+     ]
+    },
+    {
+     "id": "Y:351",
+     "title": "Row 352: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 0% and '0' 99.8%. It may be mislabelled, or just unusual.",
+     "rows": [
+      352
+     ]
+    },
+    {
+     "id": "Y:1055",
+     "title": "Row 1,056: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 1% and '0' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      1056
+     ]
+    },
+    {
+     "id": "Y:2461",
+     "title": "Row 2,462: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 1% and '1' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      2462
+     ]
+    },
+    {
+     "id": "Y:2464",
+     "title": "Row 2,465: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 1% and '1' 99%. It may be mislabelled, or just unusual.",
+     "rows": [
+      2465
+     ]
+    },
+    {
+     "id": "Y:3275",
+     "title": "Row 3,276: labelled 0, looks like 1",
+     "why": "Models that never saw this row give its own label 2% and '1' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      3276
+     ]
+    },
+    {
+     "id": "Y:1646",
+     "title": "Row 1,647: labelled 1, looks like 0",
+     "why": "Models that never saw this row give its own label 2% and '0' 98%. It may be mislabelled, or just unusual.",
+     "rows": [
+      1647
+     ]
+    }
+   ]
+  }
+ },
+ "strongest_columns": [
+  [
+   "char_freq_!",
+   0.2291552105988388
+  ],
+  [
+   "char_freq_$",
+   0.21617984351997832
+  ],
+  [
+   "word_freq_remove",
+   0.21584180134220166
+  ],
+  [
+   "capital_run_length_longest",
+   0.2079944542393869
+  ],
+  [
+   "word_freq_free",
+   0.17172695714313513
+  ]
+ ]
+}
