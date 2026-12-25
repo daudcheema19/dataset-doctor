@@ -1,0 +1,13 @@
+wine-quality-red: 1599 rows, 240 extra copies in 220 groups; rating agrees inside 220 groups (75 expected if ratings were independent); 37% of groups have copies on adjacent lines
+wine-quality-white: 4898 rows, 937 extra copies in 772 groups; rating agrees inside 772 groups (227 expected if ratings were independent); 22% of groups have copies on adjacent lines
+heart-disease-comprehensive: 272 extra copies in 272 groups, sizes {2: 272}, target agrees in 272
+  second copies sit in file rows 164 to 1161; 87% are in the last 270 rows, the size of the Statlog heart file
+spambase: 394 extra copies in 183 groups, largest 69, target agrees in 180
+titanic: with a lifeboat number 486 people, 98.1% survived; without 823, 2.8% survived
+  with a body number 121 people, 0.0% survived
+bike-sharing: casual + registered equals cnt in 100.0% of rows
+kdd-cup-99: 70.5% of training rows and 75.2% of test rows repeat an earlier row in the same file; 58.2% of test rows also occur in training
+credit-card-fraud: 1081 extra copies, of which 19 are fraud; columns ['Time', 'V1', 'V2']...
+concrete: 1030 rows from 428 mixes; 76.1% of rows share a mix with another row; 34 rows repeat mix and age
+diamonds: 345 rows repeat every feature (146 repeat the price as well); columns ['carat', 'cut', 'color', 'clarity', 'depth', 'table', 'price', 'x', 'y', 'z']
+student-performance: correlation of G3 with G2 0.919, with G1 0.826

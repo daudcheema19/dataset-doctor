@@ -217,27 +217,50 @@ class Examination:
     def _sample(self):
         """Sample whole duplicate groups, so the share of copies stays as it is in the full data."""
         n, m = len(self.data), self.opt.max_model_rows
+        self.weight, self.thinned = np.ones(min(n, m)), np.ones(min(n, m))
         if n <= m:
             self.sample = np.arange(n)
             return
         rng = np.random.default_rng(self.opt.seed)
         group = self._groups([f for f in self.findings if f.kind == "duplicate"], n)
-        g_first = np.unique(group, return_index=True)[1]
-        key = np.empty(n)
-        key[g_first] = rng.random(len(g_first))
-        order = np.argsort(key[_first_of(group)], kind="stable")
         size = np.bincount(group)
-        g_order = group[order]
-        # Whole groups in random order, until the row budget is used up.
-        starts = np.r_[True, g_order[1:] != g_order[:-1]]
-        seq = g_order[starts]
-        big = size[seq] > m // 5
-        if big.any():
-            self.notes.append("A group of identical rows is too large to model whole and was left out of the modelling sample.")
-        seq = seq[~big]
-        take = seq[np.cumsum(size[seq]) <= m]
-        self.sample = np.flatnonzero(np.isin(group, take))
+        rare = np.zeros(len(size), bool)
+        if self.K:
+            count = np.bincount(self.y, minlength=self.K)
+            few = (count * m / n < 200) & (count > 0)
+            rare[np.unique(group[few[self.y]])] = True
+        # Huge groups are thinned to a few hundred copies; the copies kept carry the weight of the rest.
+        cap = max(20, m // 50)
+        held = np.minimum(size, cap)
+        use = np.ones(n, bool)
+        for g in np.flatnonzero(size > cap):
+            rows = np.flatnonzero(group == g)
+            first = rows[np.lexsort((rows, ~self.is_test[rows]))[:1]]  # a test copy, if there is one, always stays
+            use[rows] = False
+            use[np.r_[first, rng.choice(np.setdiff1d(rows, first), cap - 1, replace=False)]] = True
+        if (size > cap).any():
+            self.notes.append(f"{int((size > cap).sum())} group(s) of more than {cap} identical rows were thinned for modelling "
+                              "and weighted back up in the scores.")
+        # Strata: huge groups come first, since missing one would change the picture; then groups with a rare class,
+        # so there is enough to learn from; then the rest.
+        huge = size > cap
+        # Weights undo this in every score.
+        weight = np.zeros(len(size))
+        budget = m
+        for part, share in ((huge, 0.5), (rare & ~huge, 0.25), (~rare & ~huge, 1.0)):
+            ids = rng.permutation(np.flatnonzero(part))
+            take = ids[np.cumsum(held[ids]) <= (m * share if share < 1 else budget)]
+            if len(take):
+                weight[take] = len(ids) / len(take)
+                budget -= int(held[take].sum())
+        self.sample = np.flatnonzero((weight[group] > 0) & use)
+        thinned = (size / held)[group][self.sample]
+        w = weight[group][self.sample] * thinned
+        self.weight, self.thinned = w / w.mean(), thinned
         self.notes.append(f"Models use a random {len(self.sample):,} of {n:,} rows; the duplicate search used all rows.")
+        if rare.any() and not rare.all():
+            self.notes.append("Rare classes were sampled more heavily so the model can learn them; scores are weighted back to the "
+                              "true class shares.")
 
     @staticmethod
     def _groups(findings, n):
@@ -245,20 +268,24 @@ class Examination:
         b = [r for f in findings for r in f.rows[1:]]
         return checks._components(n, np.array(a, int), np.array(b, int))
 
-    def _keep(self, accepted):
-        """Sampled rows that stay once the accepted duplicate groups are reduced to one copy."""
-        n = len(self.data)
+    def _keep(self, accepted, rows=None):
+        """Of the sampled rows (or the given ones), those left once accepted duplicate groups are reduced to one copy."""
+        return self._reduce(accepted, rows)[0]
+
+    def _reduce(self, accepted, rows=None):
+        rows = self.sample if rows is None else rows
         fs = [f for f in self.findings if f.kind == "duplicate" and f.id in accepted]
-        keep = np.ones(n, bool)
+        keep, reduced = np.ones(len(rows), bool), np.zeros(len(rows), bool)
         if fs:
-            group = self._groups(fs, n)
-            size = np.bincount(group)
-            rows = np.flatnonzero(size[group] > 1)
+            full = self._groups(fs, len(self.data))
+            group, reduced = full[rows], np.bincount(full)[full[rows]] > 1
+        if reduced.any():
+            pos = np.flatnonzero(reduced)
             # Keep the first copy; a copy in the test file wins, so no distinct row leaves the test set.
-            order = rows[np.lexsort((rows, ~self.is_test[rows], group[rows]))]
+            order = pos[np.lexsort((pos, ~self.is_test[rows][pos], group[pos]))]
             firsts = np.r_[True, group[order][1:] != group[order][:-1]]
             keep[order[~firsts]] = False
-        return keep[self.sample]
+        return keep, reduced
 
     def _duplicate_findings(self):
         t = self.data[self.target].to_numpy()
@@ -418,7 +445,9 @@ class Examination:
         for f in self.findings:
             if f.kind == "label" and f.id in accepted:
                 bad[f.rows[0]] = True
-        return dict(cols=cols, keep=self._keep(accepted), train_ok=~bad[self.sample])
+        keep, reduced = self._reduce(accepted)
+        # w: 1 for a scored row, 0 for a removed copy; the copy that stays gives up the weight of the ones it stood for.
+        return dict(cols=cols, keep=keep, train_ok=~bad[self.sample], w=keep / np.where(reduced, self.thinned, 1.0))
 
     def _predict(self, spec, r):
         key = (spec["cols"].tobytes(), np.packbits(spec["keep"]).tobytes(), np.packbits(spec["train_ok"]).tobytes(), r)
@@ -456,7 +485,7 @@ class Examination:
         tr = keep & ~self.test_s
         n = len(self.ys)
         if self.K:
-            P = np.tile(np.bincount(self.ys[tr], minlength=self.K) / tr.sum(), (n, 1))
+            P = np.tile(np.bincount(self.ys[tr], weights=self.weight[tr], minlength=self.K) / self.weight[tr].sum(), (n, 1))
         else:
             P = np.full(n, self.ys[tr].mean() if self.metric != "mae" else np.median(self.ys[tr]))
         return P
@@ -479,6 +508,7 @@ class Examination:
         W[0, scored] = 1
         draws = rng.multinomial(G, np.full(G, 1 / G), size=B)
         W[1:, scored] = draws[:, idx]
+        W *= self.weight.astype(np.float32)
         pick = rng.integers(self.repeats, size=B)
         runs, done, total = {}, 0, 2 ** len(kinds)
         combos = [c for size in range(len(kinds) + 1) for c in combinations(kinds, size)]
@@ -487,7 +517,7 @@ class Examination:
         for combo in combos:
             self.say("Scoring " + (" + ".join(KINDS[k].lower() for k in combo) or "as given"), 0.5 + 0.5 * done / total)
             spec = self._spec({i for i in accepted if self.by_id[i].kind in combo})
-            w = W * spec["keep"]
+            w = W * spec["w"].astype(np.float32)
             vals = np.empty(B + 1)
             points = []
             for r in range(self.repeats):
@@ -515,7 +545,7 @@ class Examination:
         all_ = np.ones(n, bool)
         spec = self._spec(accepted)
         base = metric_batch(name, self.ys, self._baseline(all_), W[:1])[0]
-        base_fixed = metric_batch(name, self.ys, self._baseline(spec["keep"]), W[:1] * spec["keep"])[0]
+        base_fixed = metric_batch(name, self.ys, self._baseline(spec["keep"]), W[:1] * spec["w"])[0]
         out = dict(metric=name, metric_name=METRICS[self.task][name], lower_is_better=name in LOWER_IS_BETTER,
                    given=_ci(given), fixed=_ci(fixed), change=_ci(fixed - given),
                    contributions={k: _ci(v) for k, v in contrib.items()},
@@ -534,7 +564,7 @@ class Examination:
             fold = make_folds(strata_of(self.ys, self.K), 5, self.opt.seed)
             self._cache["cv"] = oof(E.X, self.ys, E.categorical, E.levels, self.K, fold, self.opt.model, self.opt.seed,
                                     keep=~self.test_s)
-        return float(metric_batch(name, self.ys, self._cache["cv"], (~self.test_s)[None].astype(float))[0])
+        return float(metric_batch(name, self.ys, self._cache["cv"], ((~self.test_s) * self.weight)[None])[0])
 
     def _if_labels_wrong(self, accepted, spec, name):
         """What the score would read if every ticked label were replaced by the suggestion. Biased upwards."""
@@ -546,7 +576,7 @@ class Examination:
             if r in rows:
                 s = rows[r].extra["suggested"]
                 y[i] = self.classes.index(s) if self.K else s
-        w = spec["keep"][None].astype(float)
+        w = (spec["w"] * self.weight)[None]
         return float(np.mean([metric_batch(name, y, self._predict(spec, r), w)[0] for r in range(self.repeats)]))
 
     # ------------------------------------------------------------ output
@@ -556,11 +586,7 @@ class Examination:
         accepted = self.defaults() if accepted is None else set(accepted)
         fs = [f for f in self.findings if f.id in accepted and f.actionable]
         drop_cols = {c for f in fs if f.kind in ("leakage", "drift") for c in f.columns}
-        full, self.sample = self.sample, np.arange(len(self.data))
-        try:
-            keep = self._keep(accepted)
-        finally:
-            self.sample = full
+        keep = self._keep(accepted, np.arange(len(self.data)))
         if drop_labels:
             for f in fs:
                 if f.kind == "label":
@@ -589,11 +615,6 @@ def _num(s):
         return True
     except ValueError:
         return False
-
-
-def _first_of(group):
-    first = np.unique(group, return_index=True)[1]
-    return first[group]
 
 
 def _ci(v):

@@ -112,7 +112,9 @@ def load(name):
 
 def examine_one(name):
     from dataset_doctor import examine
+    from dataset_doctor.doctor import Finding
     from dataset_doctor.report import html
+    from review import REVIEW
     _, _, target, task = FAMOUS[name]
     t0 = time.time()
     tr, te = load(name)
@@ -122,6 +124,16 @@ def examine_one(name):
                 df[target] = df[target].map(lambda v: f"{v:g}" if isinstance(v, (int, float, np.number)) else str(v))
     e = examine(tr, target, te, task=task)
     res = e.score()
+    leaks, copies, reason = REVIEW[name]
+    accepted = {f"L:{c}" for c in leaks} | {f.id for f in e.findings if f.kind == "duplicate" and f.default
+                                           and (copies == "all" or copies == f.sub)}
+    drop = [c for c in leaks if f"L:{c}" not in e.by_id]
+    for c in drop:  # columns the tool did not list at all
+        e.findings.append(Finding(f"L:{c}", "leakage", "added in review", "info", c, reason, columns=[c]))
+        e.by_id[f"L:{c}"] = e.findings[-1]
+    reviewed = e.score(accepted)
+    for c in drop:
+        e.findings.remove(e.by_id.pop(f"L:{c}"))
     all_of = {k: e.score({f.id for f in e.findings if f.kind == k and f.default})["change"] for k in ("leakage", "duplicate", "label")
               if any(f.kind == k and f.default for f in e.findings)}
     groups = {}
@@ -139,7 +151,7 @@ def examine_one(name):
     s["cross_groups"] = sum(f.extra["cross"] for f in dup)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{name}.html").write_text(html(e, result=res, limit=50))
-    (OUT / f"{name}.json").write_text(json.dumps(dict(name=name, summary=s, result=res, alone=all_of, groups=groups,
+    (OUT / f"{name}.json").write_text(json.dumps(dict(name=name, summary=s, result=res, reviewed=reviewed, review=reason, alone=all_of, groups=groups,
                                                       strongest_columns=sorted(e.alone.items(), key=lambda kv: -kv[1])[:5],
                                                       ), indent=1))
     print(name, round(time.time() - t0, 1), "s", flush=True)
@@ -147,15 +159,15 @@ def examine_one(name):
 
 def table():
     from dataset_doctor.report import fmt, fmt_change
-    lines = ["| Dataset | Rows | Metric | Baseline | As given | After fixes | Leaks | Copies | Labels |",
+    lines = ["| Dataset | Rows | Metric | Baseline | As given | Tool's suggestions | After review | Leaks | Copies |",
              "|---|---|---|---|---|---|---|---|---|"]
     for name in FAMOUS:
         d = json.loads((OUT / f"{name}.json").read_text())
-        r, s, m = d["result"], d["summary"], d["result"]["metric"]
-        c = {k: fmt_change(v["value"], m).replace(" points", "") for k, v in r["contributions"].items()}
-        iv = lambda v: f"{fmt(v['value'], m)} [{fmt(v['low'], m)}, {fmt(v['high'], m)}]"  # noqa: E731
-        lines.append(f"| {name} | {s['rows']:,} | {r['metric_name']} | {fmt(r['baseline'], m)} | {iv(r['given'])} | {iv(r['fixed'])} | "
-                     f"{c.get('leakage', '-')} | {c.get('duplicate', '-')} | {c.get('label', '-')} |")
+        r, v, s, m = d["result"], d["reviewed"], d["summary"], d["result"]["metric"]
+        c = {k: fmt_change(x["value"], m).replace(" points", "") for k, x in v["contributions"].items()}
+        iv = lambda x: f"{fmt(x['value'], m)} ({fmt(x['low'], m)} to {fmt(x['high'], m)})"  # noqa: E731
+        lines.append(f"| {name} | {s['rows']:,} | {r['metric_name']} | {fmt(r['baseline'], m)} | {iv(r['given'])} | "
+                     f"{fmt(r['fixed']['value'], m)} | {iv(v['fixed'])} | {c.get('leakage', '')} | {c.get('duplicate', '')} |")
     text = "\n".join(lines) + "\n"
     (ROOT / "results" / "famous.md").write_text(text)
     print(text)

@@ -4,7 +4,8 @@ Each REPORT dataset is split into a part that gets damaged (a leak, 20% copies, 
 The truth is the score on the holdout, with the same 5% label noise, of the same model trained on the part's undamaged
 features (no leak column, no copies, wrong labels left in). Compared: the score as given, the tool's fixed score, and naive cleaning, which
 drops suspect rows from the test folds too. Also run with nothing planted. Args: worker, workers.
-Writes results/recovery.csv through merge.py.
+Writes results/recovery.csv through merge.py; jobs already in that file are skipped.
+Row identifiers that ship with two datasets are removed first, so that the reference is not itself inflated.
 """
 import sys
 
@@ -19,8 +20,14 @@ from datasets import REPORT
 w, k = int(sys.argv[1]), int(sys.argv[2])
 rows = []
 jobs = [(d, s, dmg) for s in range(3) for d in REPORT for dmg in (False, True)]
+final = plant.ROOT / "results" / "recovery.csv"
+if final.exists():
+    old = pd.read_csv(final)
+    done = set(zip(old.dataset, old.seed, old.damaged))
+    jobs = [j for j in jobs if j not in done]
 for d, seed, damaged in jobs[w::k]:
     df, t, task = plant.load(d, 6000, seed)
+    df = df.drop(columns=[c for c in ("ID", "phone_number") if c in df])
     rng = np.random.default_rng(500 + seed)
     order = rng.permutation(len(df))
     m = min(1500, len(df) // 2)

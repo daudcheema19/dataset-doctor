@@ -159,3 +159,32 @@ def test_big_data_is_sampled_with_copies_intact():
     e = examine(df, "y", max_model_rows=1500, repeats=1)
     share = pd.Series(e._groups([f for f in e.findings if f.kind == "duplicate"], len(df))[e.sample]).duplicated(keep=False).mean()
     assert len(e.sample) <= 1500 and share == pytest.approx(4000 / 6000, abs=0.05)
+
+
+def test_rare_class_survives_sampling_and_is_weighted_back():
+    rng = np.random.default_rng(0)
+    n = 20_000
+    y = np.zeros(n, int)
+    y[:60] = 1
+    df = pd.DataFrame(rng.normal(size=(n, 4)), columns=list("abcd"))
+    df["a"] += 3 * y
+    df["y"] = y
+    e = examine(df, "y", max_model_rows=2000, repeats=1, boot=50)
+    assert (e.ys == 1).sum() == 60 and len(e.sample) <= 2000
+    assert e.weight[e.ys == 1].sum() / e.weight.sum() == pytest.approx(60 / n, rel=0.05)
+    r = e.score(set())
+    assert r["metric"] == "auc" and r["given"]["value"] > 0.85
+    assert e.score(set(), "accuracy")["baseline"] == pytest.approx(1 - 60 / n, abs=1e-3)
+
+
+def test_huge_identical_group_keeps_its_weight():
+    rng = np.random.default_rng(0)
+    df = pd.DataFrame(rng.normal(size=(6000, 4)), columns=list("abcd"))
+    df["y"] = np.where(rng.random(6000) < 0.4, "p", "q")
+    one = df.iloc[[0]].assign(y="p")
+    df = pd.concat([df] + [one] * 6000, ignore_index=True)
+    e = examine(df, "y", max_model_rows=1500, repeats=1, boot=50, checks=("duplicate",))
+    r = e.score(metric="accuracy")
+    assert r["given"]["value"] > 0.7  # half of the rows are one record the model has memorised
+    assert r["fixed"]["value"] < 0.62  # what is left is noise
+    assert (e.weight / e.weight.sum())[e.thinned > 1].sum() == pytest.approx(0.5, abs=0.01)
