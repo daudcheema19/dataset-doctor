@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Dataset doctor: how much of your score is real?</title>
+<meta name="description" content="Drop in a CSV and see how much of a model's score survives once leaks, copied rows, wrong labels and drift are dealt with. Runs entirely in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the tool</a>
+<div class="backdrop" aria-hidden="true"><svg class="contours" viewBox="0 0 900 900" id="contours"></svg></div>
+<div class="wrap">
+<header class="top">
+<p class="brand"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 25 L11 11 L16 18 L20 12 L27 25 Z"/></svg>Dataset doctor</p>
+<h1>How much of your score is real?</h1>
+<p class="lede">Leaks, copied rows, wrong labels and drift can all make a model look better than it is. Bring a CSV, see the score before and after dealing with them, and decide for yourself which findings hold up.</p>
+<p class="private"><strong>Your data never leaves your browser.</strong> There is no server: the checks run on your device, and this page's security policy blocks it from contacting any other site.</p>
+</header>
+
+<main id="start">
+<section class="card" aria-labelledby="h-data">
+<h2 id="h-data">1. Choose data</h2>
+<div class="drops">
+<label class="drop" id="drop-train"><input type="file" id="file-train" accept=".csv,.tsv,.txt,.data,text/csv">
+<span class="drop-title">Your CSV</span><span class="drop-text" id="train-text">Drop a file here, or tap to choose</span></label>
+<label class="drop small" id="drop-test"><input type="file" id="file-test" accept=".csv,.tsv,.txt,.data,text/csv">
+<span class="drop-title">Test CSV <span class="quiet">(optional)</span></span><span class="drop-text" id="test-text">A second file to score on</span></label>
+</div>
+<button type="button" class="link" id="remove-test" hidden>Remove the test file</button>
+<p class="or">Or try one of these:</p>
+<div class="samples" id="samples"></div>
+<p class="quiet">The first run downloads Python and its libraries (about 40 MB) and keeps them in your browser's cache.</p>
+</section>
+
+<div id="status" class="status" role="status" aria-live="polite" hidden><span id="status-text"></span><progress id="bar" max="1" value="0"></progress></div>
+<div id="error" class="error" role="alert" hidden></div>
+
+<section class="card" id="setup" aria-labelledby="h-setup" hidden>
+<h2 id="h-setup">2. What should the model predict?</h2>
+<p id="shape" class="quiet"></p>
+<div class="fields">
+<label>Target column <select id="target"></select></label>
+<label>Model <select id="model"><option value="boosting">Boosted trees</option><option value="forest">Random forest</option><option value="linear">Linear model</option></select></label>
+<label>Kind of target <select id="task"><option value="">Work it out</option><option value="classification">Categories</option><option value="regression">A number</option></select></label>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="First rows of the file"><table id="preview"></table></div>
+<button type="button" class="btn" id="go">Examine this dataset</button>
+</section>
+
+<section class="panel" id="result" aria-labelledby="h-result" hidden>
+<div class="panel-head"><h2 id="h-result">The score, before and after</h2>
+<label class="metric">Metric <select id="metric"></select></label></div>
+<div class="figures">
+<div class="figure"><span class="key given"></span><span class="figure-label">As given</span><span class="figure-n" id="n-given"></span><span class="figure-ci" id="ci-given"></span></div>
+<div class="figure"><span class="key fixed"></span><span class="figure-label">After your accepted fixes</span><span class="figure-n" id="n-fixed"></span><span class="figure-ci" id="ci-fixed"></span></div>
+<div class="figure"><span class="key base"></span><span class="figure-label">Always guessing the same</span><span class="figure-n" id="n-base"></span><span class="figure-ci" id="base-what"></span></div>
+</div>
+<p id="verdict" class="verdict"></p>
+<div id="chart" class="chart"></div>
+<div id="parts"></div>
+<p id="extra" class="panel-note"></p>
+</section>
+
+<section class="card" id="findings" aria-labelledby="h-findings" hidden>
+<h2 id="h-findings">Findings to judge</h2>
+<p>These are suspicions, not verdicts. Ticked findings are applied to the score above. Untick any you know to be fine and the score updates.</p>
+<div id="tabs" class="tabs" role="tablist" aria-label="Kinds of finding"></div>
+<div id="pane" role="tabpanel" tabindex="0"></div>
+</section>
+
+<section class="card" id="downloads" aria-labelledby="h-down" hidden>
+<h2 id="h-down">Take it away</h2>
+<div class="row"><button type="button" class="btn" data-export="train">Cleaned CSV</button>
+<button type="button" class="btn line" data-export="test" id="dl-test" hidden>Cleaned test CSV</button>
+<button type="button" class="btn line" data-export="report">Report</button></div>
+<label class="check"><input type="checkbox" id="drop-labels"> Also remove rows with accepted label findings from the cleaned CSV</label>
+<p class="quiet">If you remove them, do not report a score measured on the cleaned file: rows the model gets wrong are gone, so it will look better than it is. A test file never loses rows this way.</p>
+</section>
+
+<section class="card" id="method" aria-labelledby="h-method" hidden>
+<h2 id="h-method">How the numbers are made</h2>
+<ul id="method-list"></ul>
+<div id="notes"></div>
+</section>
+</main>
+
+<footer><p>Sample data: Bank Marketing, Wine Quality, Bike Sharing and Car Evaluation from the UCI repository, CC BY 4.0. <a href="samples/SOURCES.md">Sources and changes</a>.</p></footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
