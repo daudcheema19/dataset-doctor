@@ -28,7 +28,7 @@ const jobs = {
   },
   forget: () => web.forget_test(),
   examine: ({ options }) => web.examine(JSON.stringify(options), (message, share) => postMessage({ type: "progress", message, share })),
-  score: ({ request }) => web.score(JSON.stringify(request)),
+  score: ({ request }) => web.score(JSON.stringify(request), (text) => postMessage({ type: "headline", headline: JSON.parse(text) })),
   export: ({ what, dropLabels }) => web.export.callKwargs(what, { drop_labels: dropLabels }),
 };
 

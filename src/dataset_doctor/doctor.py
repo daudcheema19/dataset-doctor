@@ -315,6 +315,14 @@ class Examination:
             self.findings.append(Finding(f"L:{c}", "leakage", "strong column", k["level"], f"{c} may give the target away", why,
                                          columns=[c], default=k["level"] in ("strong", "likely"), strength=k["alone"], extra=k))
 
+        # Weaker leaks cannot be told from good features by numbers alone, so always name the strongest columns.
+        for c, v in sorted(self.alone.items(), key=lambda kv: -kv[1])[:3]:
+            if v >= 0.05 and not any(f.kind == "leakage" and c in f.columns for f in self.findings):
+                self.findings.append(Finding(
+                    f"L:{c}", "leakage", "strongest column", "info", f"{c} is one of the strongest columns",
+                    f"On its own it explains {pct(v)} of {what}. Nothing about it looks wrong. If its value is only known after "
+                    "the outcome, tick it to see the score without it.", columns=[c], strength=v))
+
     def _drift_findings(self):
         d = self.drift
         if d["differs"]:
@@ -453,7 +461,7 @@ class Examination:
             P = np.full(n, self.ys[tr].mean() if self.metric != "mae" else np.median(self.ys[tr]))
         return P
 
-    def score(self, accepted=None, metric: str | None = None) -> dict:
+    def score(self, accepted=None, metric: str | None = None, headline=None) -> dict:
         """Score as given and after the accepted fixes, with intervals and each kind's contribution."""
         accepted = self.defaults() if accepted is None else set(accepted)
         accepted = {i for i in accepted if i in self.by_id and self.by_id[i].actionable}
@@ -473,22 +481,26 @@ class Examination:
         W[1:, scored] = draws[:, idx]
         pick = rng.integers(self.repeats, size=B)
         runs, done, total = {}, 0, 2 ** len(kinds)
-        for size in range(len(kinds) + 1):
-            for combo in combinations(kinds, size):
-                self.say("Scoring " + (" + ".join(KINDS[k].lower() for k in combo) or "as given"), 0.5 + 0.5 * done / total)
-                spec = self._spec({i for i in accepted if self.by_id[i].kind in combo})
-                w = W * spec["keep"]
-                vals = np.empty(B + 1)
-                points = []
-                for r in range(self.repeats):
-                    P = self._predict(spec, r)
-                    points.append(metric_batch(name, self.ys, P, w[:1])[0])
-                    m = np.flatnonzero(pick == r)
-                    if len(m):
-                        vals[m + 1] = metric_batch(name, self.ys, P, w[m + 1])
-                vals[0] = np.mean(points)
-                runs[combo] = vals
-                done += 1
+        combos = [c for size in range(len(kinds) + 1) for c in combinations(kinds, size)]
+        if len(combos) > 2:  # everything fixed comes second, so the headline is ready early
+            combos.insert(1, combos.pop())
+        for combo in combos:
+            self.say("Scoring " + (" + ".join(KINDS[k].lower() for k in combo) or "as given"), 0.5 + 0.5 * done / total)
+            spec = self._spec({i for i in accepted if self.by_id[i].kind in combo})
+            w = W * spec["keep"]
+            vals = np.empty(B + 1)
+            points = []
+            for r in range(self.repeats):
+                P = self._predict(spec, r)
+                points.append(metric_batch(name, self.ys, P, w[:1])[0])
+                m = np.flatnonzero(pick == r)
+                if len(m):
+                    vals[m + 1] = metric_batch(name, self.ys, P, w[m + 1])
+            vals[0] = np.mean(points)
+            runs[combo] = vals
+            done += 1
+            if headline and combo == tuple(kinds):
+                headline(name, _ci(runs[()]), _ci(vals), _ci(vals - runs[()]))
         given, fixed = runs[()], runs[tuple(kinds)]
         contrib = {}
         K = len(kinds)
@@ -561,7 +573,7 @@ class Examination:
         return out
 
     def summary(self) -> dict:
-        n = {k: sum(f.kind == k for f in self.findings) for k in KINDS}
+        n = {k: sum(f.kind == k and f.level != "info" for f in self.findings) for k in KINDS}
         ex = [f for f in self.findings if f.kind == "duplicate" and f.sub == "exact"]
         return dict(rows=len(self.data), train_rows=int((~self.is_test).sum()), test_rows=int(self.is_test.sum()),
                     features=len(self.features), task=self.task, classes=self.classes, model=MODELS[self.opt.model],

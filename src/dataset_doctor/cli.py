@@ -52,7 +52,7 @@ def main(argv=None) -> int:
         print(f"Cross-validation on the training file: {fmt(res['cv_on_train'], m)}")
     for k, name in KINDS.items():
         fs = [f for f in exam.findings if f.kind == k]
-        print(f"\n{name}: {len(fs)} finding(s), {sum(f.id in ids for f in fs)} accepted")
+        print(f"\n{name}: {sum(f.level != 'info' for f in fs)} finding(s), {sum(f.id in ids for f in fs)} accepted")
         for f in fs[: a.show]:
             print(f"  [{'x' if f.id in ids else ' '}] {f.id}  ({f.level}) {f.title}. {f.why}")
     for n in exam.notes:

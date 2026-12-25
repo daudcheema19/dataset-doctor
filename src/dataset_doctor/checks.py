@@ -242,7 +242,8 @@ def _log_chance(C, data, rng):
             # Then the parent's exact value, which matters when one column is computed from another.
             v = C[:, parent[j]]
             pair = pd.factorize(C[:, j].astype(np.int64) * (v.max() + 1) + v)[0]
-            cp, cv = np.bincount(pair)[pair] - 1, np.bincount(v)[v] - 1
+            # One more row is left out: a near copy must not vouch for its twin.
+            cp, cv = np.maximum(np.bincount(pair)[pair] - 2, 0), np.maximum(np.bincount(v)[v] - 2, 0)
             pj = np.maximum((cp + 2 * pj) / (cv + 2), 1e-12)
         L[:, j] = np.log(pj)
     return L

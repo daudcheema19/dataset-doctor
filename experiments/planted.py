@@ -46,7 +46,7 @@ def run(group, name, seed, kind, how, rate):
         dup = flagged(e, "duplicate")
         out.update(
             leak_cols=[f.columns[0] for f in flagged(e, "leakage")],
-            leak_cols_any=[f.columns[0] for f in e.findings if f.kind == "leakage"],
+            leak_cols_any=[f.columns[0] for f in e.findings if f.kind == "leakage" and f.level != "info"],
             exact_rows=len({r for f in dup if f.sub == "exact" for r in f.rows}),
             near_rows=len({r for f in dup if f.sub == "near" for r in f.rows}),
             any_identical_rows=len({r for f in e.findings if f.sub == "exact" for r in f.rows}),
@@ -54,7 +54,7 @@ def run(group, name, seed, kind, how, rate):
     elif kind == "leakage":
         df = (plant.leak if how == "noisy copy" else plant.leak_blank)(df, t, task, rate, rng)
         e = examine(df, t, task=task, seed=seed, checks=("leakage",))
-        got = {f.columns[0]: f.level for f in e.findings if f.kind == "leakage"}
+        got = {f.columns[0]: f.level for f in e.findings if f.kind == "leakage" and f.level != "info"}
         # How much the leak is worth: the change in out-of-fold score when the model may use it.
         y = pd.factorize(df[t], sort=True)[0] if task == "classification" else df[t].to_numpy(float)
         K = int(y.max()) + 1 if task == "classification" else 0

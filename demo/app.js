@@ -34,6 +34,7 @@ function call(job, args = {}) {
     worker.onmessage = ({ data }) => {
       if (data.type === "done") { waiting.get(data.id)(data.out); waiting.delete(data.id); }
       else if (data.type === "boot-failed") fail("Python could not be loaded in this browser. A recent version of Chrome, Edge, Firefox or Safari is needed. (" + data.message.slice(0, 200) + ")");
+      else if (data.type === "headline") onHeadline(data.headline);
       else busy(data.message, data.share);
     };
     worker.onerror = (e) => fail("The Python worker could not start. " + (e.message || ""));
@@ -135,10 +136,19 @@ async function score(first = false) {
     $("result").classList.add("stale");
     lock(true);
     if (!first) busy("Updating the score", 0.5);
+    // The two headline numbers arrive before the share of each problem is known.
+    onHeadline = (h) => {
+      if (!first || mine !== run) return;
+      drawNumbers(h, true);
+      $("n-base").textContent = "…";
+      $("verdict").textContent = `The change is ${h.change.text}. Working out how much each problem contributed…`;
+      for (const id of ["chart", "parts"]) $(id).replaceChildren();
+      $("extra").textContent = "";
+    };
     const out = await call("score", { request: { accepted: [...accepted], metric: $("metric").value } });
     if (mine !== run) break;
     if (!out.ok) { fail(out.error); break; }
-    if (!again) drawResult(out.result, first);
+    if (!again) drawResult(out.result);
     first = false;
   } while (again);
   scoring = false;
@@ -147,15 +157,22 @@ async function score(first = false) {
 
 // ---------------------------------------------------------------- result
 
-function drawResult(r, scroll) {
-  $("result").hidden = $("downloads").hidden = false;
+let onHeadline = () => {};
+function drawNumbers(r, scroll) {
+  $("result").hidden = false;
   $("result").classList.remove("stale");
-  $("dl-test").hidden = !files.test;
   $("n-given").textContent = r.given.text;
   $("n-fixed").textContent = r.fixed.text;
-  $("n-base").textContent = r.baseline_text;
   $("ci-given").textContent = "95% interval " + r.given.range;
   $("ci-fixed").textContent = "95% interval " + r.fixed.range;
+  if (scroll) $("result").scrollIntoView({ block: "start" });
+}
+
+function drawResult(r) {
+  drawNumbers(r, false);
+  $("downloads").hidden = false;
+  $("dl-test").hidden = !files.test;
+  $("n-base").textContent = r.baseline_text;
   $("base-what").textContent = exam.summary.task === "regression" ? "the trivial baseline: the average" : "the trivial baseline: the commonest class";
   $("verdict").textContent = verdict(r);
   drawChart(r);
@@ -167,7 +184,6 @@ function drawResult(r, scroll) {
   if (r.label_ceiling !== null) notes.push(`If every accepted label finding really is wrong and were corrected, the score would read at most about ${r.ceiling_text}. That is an upper limit, not a result.`);
   notes.push(`Measured with ${s.model} on ${r.n_scored.toLocaleString()} rows.`);
   $("extra").textContent = notes.join(" ");
-  if (scroll) $("result").scrollIntoView({ block: "start" });
 }
 function verdict(r) {
   const worse = r.lower_is_better ? r.change.value > 0 : r.change.value < 0;
@@ -233,18 +249,21 @@ const NONE = {
 function drawPane(shown = 20) {
   const k = exam.kinds[tab], pane = $("pane");
   pane.setAttribute("aria-labelledby", "tab-" + tab);
-  if (!k.total) { pane.replaceChildren(el("p", { textContent: NONE[tab] })); return; }
+  const quiet = k.items.filter((f) => f.sub === "strongest column"), loud = k.items.filter((f) => f.sub !== "strongest column");
+  const watch = quiet.length ? [el("h3", { textContent: "Strongest columns, for your judgement" }), ...quiet.map((f) => finding(f, () => {}))] : [];
+  if (!loud.length) { pane.replaceChildren(el("p", { textContent: NONE[tab] }), ...watch); return; }
   const tally = el("span", { className: "quiet" });
   const refresh = () => { tally.textContent = `${count(tab).toLocaleString()} of ${k.ids.length.toLocaleString()} ticked`; };
-  const all = (ids) => { for (const i of k.ids) accepted.delete(i); for (const i of ids) accepted.add(i); drawPane(shown); score(); };
+  const all = (ids) => { for (const i of [...k.ids, ...k.items.map((f) => f.id)]) accepted.delete(i); for (const i of ids) accepted.add(i); drawPane(shown); score(); };
   const button = (text, ids) => el("button", { type: "button", className: "link", textContent: text, onclick: () => all(ids) });
   const bulk = el("div", { className: "bulk" }, tally);
   if (k.ids.length > 1) bulk.append(button("Tick all", k.ids), button("Untick all", []), button("Back to suggested", k.defaults));
   refresh();
-  const items = k.items.slice(0, shown).map((f) => finding(f, refresh));
+  const items = loud.slice(0, shown).map((f) => finding(f, refresh));
   pane.replaceChildren(bulk, ...items);
-  if (shown < k.items.length) pane.append(el("button", { type: "button", className: "btn line", textContent: "Show more", onclick: () => drawPane(shown + 40) }));
-  else if (k.total > k.items.length) pane.append(el("p", { className: "quiet", textContent: `${(k.total - k.items.length).toLocaleString()} weaker ones are not listed here. The buttons above cover them too, and the command line version lists them all.` }));
+  if (shown < loud.length) pane.append(el("button", { type: "button", className: "btn line", textContent: "Show more", onclick: () => drawPane(shown + 40) }));
+  else if (k.total > loud.length) pane.append(el("p", { className: "quiet", textContent: `${(k.total - loud.length).toLocaleString()} weaker ones are not listed here. The buttons above cover them too, and the command line version lists them all.` }));
+  pane.append(...watch);
 }
 const LEVEL = { strong: "strong evidence", likely: "likely", possible: "possible", info: "for information" };
 function finding(f, refresh) {

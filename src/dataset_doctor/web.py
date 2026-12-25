@@ -79,8 +79,9 @@ def examine(options, progress=None):
     for k in KINDS:
         fs = sorted((f for f in e.findings if f.kind == k),
                     key=lambda f: ({"info": 0, "strong": 1, "likely": 2, "possible": 3}[f.level], -f.strength))
-        kinds[k] = dict(name=KINDS[k], total=len(fs), ids=[f.id for f in fs if f.actionable],
-                        defaults=[f.id for f in fs if f.default], levels={f.id: f.level for f in fs},
+        real = [f for f in fs if f.level != "info"]
+        kinds[k] = dict(name=KINDS[k], total=len(real), ids=[f.id for f in real],
+                        defaults=[f.id for f in fs if f.default],
                         items=[_item(e, f) for f in fs[:PER_KIND]])
     s = e.summary()
     return dict(summary=s, kinds=kinds, metrics=METRICS[e.task], method=method_lines(e), models=MODELS)
@@ -114,17 +115,25 @@ def _rows(e, f, most=6, width=9):
                 rows=[("test " if e.is_test[r] else "") + f"{int(e.row_numbers[r]):,}" for r in pos])
 
 
+def _show(c, m):
+    return dict(c, text=fmt(c["value"], m), range=f"{fmt(c['low'], m)} to {fmt(c['high'], m)}")
+
+
+def _delta(c, m):
+    return dict(c, text=fmt_change(c["value"], m), range=f"{fmt_change(c['low'], m).replace(' points', '')} to {fmt_change(c['high'], m)}")
+
+
 @guard
-def score(request):
+def score(request, headline=None):
     o = json.loads(request)
     e = S["exam"]
-    r = e.score(o["accepted"], o.get("metric") or None)
+    early = (lambda m, given, fixed, change: headline(_dump(dict(
+        given=_show(given, m), fixed=_show(fixed, m), change=_delta(change, m))))) if headline else None
+    r = e.score(o["accepted"], o.get("metric") or None, early)
     m = r["metric"]
-    show = lambda c: dict(c, text=fmt(c["value"], m), range=f"{fmt(c['low'], m)} to {fmt(c['high'], m)}")  # noqa: E731
-    delta = lambda c: dict(c, text=fmt_change(c["value"], m), range=f"{fmt_change(c['low'], m)} to {fmt_change(c['high'], m)}")  # noqa: E731
     S["result"], S["accepted"] = r, o["accepted"]
-    r = dict(r, given=show(r["given"]), fixed=show(r["fixed"]), change=delta(r["change"]),
-             contributions={k: dict(delta(v), name=KINDS[k]) for k, v in r["contributions"].items()},
+    r = dict(r, given=_show(r["given"], m), fixed=_show(r["fixed"], m), change=_delta(r["change"], m),
+             contributions={k: dict(_delta(v, m), name=KINDS[k]) for k, v in r["contributions"].items()},
              baseline_text=fmt(r["baseline"], m), cv_text=fmt(r["cv_on_train"], m), ceiling_text=fmt(r["label_ceiling"], m))
     return dict(result=r)
 

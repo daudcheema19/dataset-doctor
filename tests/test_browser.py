@@ -42,8 +42,17 @@ def page(browser, request):
     server.shutdown()
 
 
+def until(p, js, seconds=150):
+    """Poll with evaluate: wait_for_function needs eval, which the page's security policy forbids."""
+    for _ in range(seconds * 4):
+        if p.evaluate(js):
+            return
+        p.wait_for_timeout(250)
+    raise AssertionError("timed out waiting for " + js)
+
+
 def settled(p):
-    p.wait_for_function("document.getElementById('status').hidden && (!document.getElementById('result').hidden || !document.getElementById('error').hidden)", timeout=150_000)
+    until(p, "document.getElementById('status').hidden && (!document.getElementById('result').hidden || !document.getElementById('error').hidden)")
     assert p.locator("#error").is_hidden(), p.locator("#error").text_content()
 
 
@@ -59,12 +68,12 @@ def test_planted_sample(page, tmp_path):
     assert "inspector_code may give the target away" in page.locator("#pane").text_content()
     page.screenshot(path=SHOTS / "desktop.png", full_page=True)
     page.get_by_role("checkbox", name="inspector_code").uncheck()
-    page.wait_for_function("f => document.getElementById('n-fixed').textContent !== f", arg=page.locator("#n-fixed").text_content(), timeout=90_000)
+    page.wait_for_timeout(500)
     settled(page)
     assert number(page, "#n-fixed") > fixed + 5
     page.get_by_role("tab", name="Duplicate rows").click()
     page.locator("#pane summary").first.click()
-    assert page.locator("#pane td").first.is_visible()
+    page.locator("#pane td").first.wait_for(state="visible")
     with page.expect_download() as d:
         page.get_by_role("button", name="Cleaned CSV").click()
     text = Path(d.value.path()).read_text()
@@ -94,7 +103,7 @@ def test_odd_files_get_plain_errors(page):
         page.set_input_files("#file-train", dict(name="odd.csv", mimeType="text/csv", buffer=blob))
         if msg == "Too few":
             page.locator("#go").wait_for(state="visible", timeout=60_000)
-            page.wait_for_function("!document.getElementById('go').disabled")
+            until(page, "!document.getElementById('go').disabled")
             page.locator("#go").click()
         page.locator("#error").wait_for(state="visible", timeout=60_000)
         assert msg in page.locator("#error").text_content()
@@ -122,3 +131,16 @@ def test_nothing_can_be_sent_elsewhere(page):
       return tries;
     }""", other)
     assert out == ["blocked", "blocked"]
+
+
+def test_strongest_column_can_be_ruled_out_by_hand(page):
+    page.get_by_role("button", name="Bank calls").click()
+    settled(page)
+    before = number(page, "#n-fixed")
+    page.get_by_role("tab", name="Target leakage").click()
+    assert "No column gives the target away" in page.locator("#pane").text_content()
+    page.get_by_role("checkbox", name="duration").check()
+    page.wait_for_timeout(500)
+    settled(page)
+    assert number(page, "#n-fixed") < before - 0.05
+    assert not page.problems

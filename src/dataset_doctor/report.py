@@ -21,8 +21,11 @@ def fmt(v, metric):
 
 def fmt_change(v, metric):
     if metric in ("accuracy", "balanced_accuracy"):
-        return f"{100 * v:+.1f} points"
-    return f"{v:+.3f}" if metric in ("auc", "r2") else f"{v:+,.4g}"
+        s = f"{100 * v:+.1f} points"
+    else:
+        s = f"{v:+.3f}" if metric in ("auc", "r2") else f"{v:+,.4g}"
+    s = s.replace("-", "\u2212")
+    return s[1:] if v == 0 or not s.strip("+\u22120. points") else s
 
 
 def headline(res) -> str:
