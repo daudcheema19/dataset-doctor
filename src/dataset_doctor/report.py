@@ -74,7 +74,7 @@ def html(exam: Examination, accepted=None, result=None, limit=200) -> str:
     r, s, m = d["result"], d["summary"], d["result"]["metric"]
     e = lambda x: escape(str(x))  # noqa: E731
     p = [f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'>"
-         f"<title>Dataset doctor report</title><style>{CSS}</style><h1>Dataset doctor report</h1>",
+         f"<title>Dataset Doctor report</title><style>{CSS}</style><h1>Dataset Doctor report</h1>",
          f"<p class=muted>Target: {e(exam.target)}. {s['rows']:,} rows, {s['features']} features, {e(s['model'])}.</p>",
          f"<p class=big>{fmt(r['given']['value'], m)} as given, {fmt(r['fixed']['value'], m)} after the accepted fixes</p>",
          f"<p>{e(d['headline'])} Change: {fmt_change(r['change']['value'], m)} "

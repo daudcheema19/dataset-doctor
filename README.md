@@ -1,4 +1,4 @@
-# Dataset doctor
+# Dataset Doctor
 
 How much of a model's score on your data is real? Give it a CSV and a target column. It trains a model, looks for
 target leaks, copied rows, wrong labels and train/test drift, and shows the score as given next to the score after

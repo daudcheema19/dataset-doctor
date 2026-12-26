@@ -1,4 +1,4 @@
-"""Dataset doctor: how much of a model's score is real?"""
+"""Dataset Doctor: how much of a model's score is real?"""
 from .checks import Thresholds
 from .doctor import Examination, Finding, Options, examine
 from .table import DoctorError, Table, from_frame, read_table

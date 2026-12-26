@@ -117,7 +117,7 @@ def test_planted_sample(page, tmp_path):
     assert len(text.splitlines()) == 1001 and "inspector_code" in text.splitlines()[0]
     with page.expect_download() as d:
         page.get_by_role("button", name="Report").click()
-    assert "Dataset doctor report" in Path(d.value.path()).read_text()
+    assert "Dataset Doctor report" in Path(d.value.path()).read_text()
     assert not page.problems and all(u.startswith((page.base, "blob:")) for u in page.requests)
 
 

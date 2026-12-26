@@ -26,7 +26,7 @@ def test_sample_with_known_faults():
     assert json.loads(early[0])["fixed"]["text"] == r["fixed"]["text"]
     assert float(r["given"]["text"][:-1]) - float(r["fixed"]["text"][:-1]) > 10
     assert len(call(web.export, "train")["text"].splitlines()) == 1001
-    assert "Dataset doctor report" in call(web.export, "report")["text"]
+    assert "Dataset Doctor report" in call(web.export, "report")["text"]
 
 
 def test_errors_are_messages(tmp_path):

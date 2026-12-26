@@ -11,7 +11,7 @@ async function start() {
   py = await loadPyodide({ indexURL: base });
   postMessage({ type: "boot", message: "Loading the statistics libraries", share: 0.4 });
   await py.loadPackage(manifest.packages, { messageCallback: () => {} });
-  postMessage({ type: "boot", message: "Loading dataset doctor", share: 0.8 });
+  postMessage({ type: "boot", message: "Loading Dataset Doctor", share: 0.8 });
   await py.loadPackage(base + manifest.wheel, { messageCallback: () => {} });
   web = py.pyimport("dataset_doctor.web");
   postMessage({ type: "boot", message: "Ready", share: 1 });
