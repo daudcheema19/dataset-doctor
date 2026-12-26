@@ -23,6 +23,7 @@
 <main id="start">
 <section class="card" aria-labelledby="h-data">
 <h2 id="h-data">1. Choose data</h2>
+<p id="loaded" class="loaded" hidden><strong>A sample is already loaded.</strong> It's made-up data with a leak, copied rows and wrong labels put in on purpose. <a href="#result">See what was found</a>, or use your own file.</p>
 <div class="drops">
 <label class="drop" id="drop-train"><input type="file" id="file-train" accept=".csv,.tsv,.txt,.data,text/csv">
 <span class="drop-title">Your CSV</span><span class="drop-text" id="train-text">Drop a file here, or tap to choose</span></label>
@@ -30,9 +31,9 @@
 <span class="drop-title">Test CSV <span class="quiet">(optional)</span></span><span class="drop-text" id="test-text">A second file to score on</span></label>
 </div>
 <button type="button" class="link" id="remove-test" hidden>Remove the test file</button>
-<p class="or">Or try one of these:</p>
+<p class="or">Or try another sample:</p>
 <div class="samples" id="samples"></div>
-<p class="quiet">The first run downloads Python and its libraries (about 40 MB) and keeps them in your browser's cache.</p>
+<p class="quiet">The first time you change something or load a file, the page downloads Python and its libraries (about 40 MB) and keeps them in your browser's cache.</p>
 </section>
 
 <div id="status" class="status" role="status" aria-live="polite" hidden><span id="status-text"></span><progress id="bar" max="1" value="0"></progress></div>

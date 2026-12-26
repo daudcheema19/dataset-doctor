@@ -25,7 +25,32 @@ const TOO_BIG = 1024 ** 3;
 let worker, jobs = 0, exam = null, accepted = new Set(), tab = null, run = 0, scoring = false, again = false, files = {};
 const waiting = new Map();
 
-function call(job, args = {}) {
+// The page opens on a sample examined in advance (samples/preset.json), so it shows results without Python.
+// Python starts, and catches up with what is on screen, the first time something has to be worked out.
+let preset = null;
+async function wake(p, examined) {
+  try {
+    if (!p.file) p.file = await sampleFile(p.sample.train);
+    const steps = [["load", { file: p.file, role: "train" }]];
+    if (examined) steps.push(["examine", { options: p.options }]);
+    for (const [job, args] of steps) {
+      if (preset !== p) return { ok: false, error: "Another file was chosen." };
+      const out = await send(job, args);
+      if (!out.ok) return out;
+    }
+  } catch (e) { return { ok: false, error: "The sample could not be loaded. " + e.message }; }
+  if (preset === p) preset = null;
+  return { ok: true };
+}
+async function call(job, args = {}) {
+  if (preset) {
+    const out = await wake(preset, job === "score" || job === "export");
+    if (!out.ok) return out;
+    if (job === "export") await send("score", { request: { accepted: [...accepted], metric: $("metric").value } });
+  }
+  return send(job, args);
+}
+function send(job, args) {
   if (!worker) {
     // A blob worker inherits this page's security policy; a plain one would not.
     // The import has to be dynamic to pass the policy, so messages that arrive before it finishes are kept.
@@ -57,6 +82,7 @@ async function loadFile(file, role) {
   $("error").hidden = true;
   hideResults();
   run++;
+  if (role === "train") leavePreset();
   if (file.size > TOO_BIG) { fail("That file is over 1 GB, which is too much for a browser. The command line version reads it in chunks."); return null; }
   busy("Reading " + file.name);
   lock(true);
@@ -69,6 +95,12 @@ async function loadFile(file, role) {
   $("drop-" + role).classList.add("full");
   if (role === "train") { clearTest(); showSetup(out); } else $("remove-test").hidden = false;
   return out;
+}
+// Python has not seen the opening sample yet, so its settings go too: examining them would find no file.
+function leavePreset() {
+  if (preset) $("setup").hidden = true;
+  preset = null;
+  $("loaded").hidden = true;
 }
 function clearTest() {
   delete files.test;
@@ -92,13 +124,20 @@ function preview(out) {
     el("thead", {}, el("tr", {}, ...out.columns.slice(0, 40).map((c, i) => el("th", { textContent: c.name, className: cls(i), scope: "col" })))),
     el("tbody", {}, ...out.preview.map((r) => el("tr", {}, ...r.slice(0, 40).map((v, i) => el("td", { textContent: v, className: cls(i) }))))));
 }
+async function sampleFile(f) {
+  const r = await fetch("samples/" + f);
+  if (!r.ok) throw new Error(`${f}: ${r.status}`);
+  return new File([await r.blob()], f);
+}
 async function sample(s) {
-  const get = async (f) => new File([await (await fetch("samples/" + f)).blob()], f);
+  hideResults();
+  run++;
+  leavePreset();
   try {
-    if (!(await loadFile(await get(s.train), "train"))) return;
+    if (!(await loadFile(await sampleFile(s.train), "train"))) return;
     $("target").value = s.target;
     $("target").onchange();
-    if (s.test && !(await loadFile(await get(s.test), "test"))) return;
+    if (s.test && !(await loadFile(await sampleFile(s.test), "test"))) return;
     examine();
   } catch (e) { fail("The sample could not be loaded. " + e.message); }
 }
@@ -114,6 +153,10 @@ async function examine() {
   const out = await call("examine", { options: { target: $("target").value, model: $("model").value, task: $("task").value } });
   if (mine !== run) return;
   if (!out.ok) return fail(out.error);
+  showExam(out);
+  await score(true);
+}
+function showExam(out) {
   exam = out;
   accepted = new Set(Object.values(out.kinds).flatMap((k) => k.defaults));
   $("metric").replaceChildren(...Object.entries(out.metrics).map(([v, t]) => el("option", { value: v, textContent: t })));
@@ -125,7 +168,6 @@ async function examine() {
   const notes = out.summary.notes;
   $("notes").replaceChildren(...(notes.length ? [el("h3", { textContent: "Notes on this file" }), el("ul", {}, ...notes.map((n) => el("li", { textContent: n })))] : []));
   $("method").hidden = false;
-  await score(true);
 }
 async function score(first = false) {
   if (scoring) { again = true; return; }
@@ -336,6 +378,19 @@ $("go").onclick = examine;
 $("metric").onchange = () => score();
 for (const b of document.querySelectorAll("[data-export]")) b.onclick = () => download(b.dataset.export);
 $("samples").append(...SAMPLES.map((s) => el("button", { type: "button", className: "sample", onclick: () => sample(s) }, el("strong", { textContent: s.name }), s.text)));
+
+// Open on the examined sample, unless the visitor has already started something or the file is missing.
+fetch("samples/preset.json").then((r) => (r.ok ? r.json() : null)).then((p) => {
+  if (!p || run) return;
+  files.train = p.sample.train;
+  showSetup(p.load);
+  $("target").value = p.options.target;
+  $("target").onchange();
+  showExam(p.exam);
+  drawResult(p.score.result);
+  $("loaded").hidden = false;
+  preset = p;
+}).catch(() => {});
 
 // Contour lines behind the header.
 for (let i = 0; i < 13; i++) {

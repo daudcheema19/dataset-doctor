@@ -40,6 +40,7 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .drop-text { color: var(--text-3); font-size: 15px; }
 .drop.full { border-style: solid; border-color: var(--pine); }
 .or { font-weight: 600; }
+.loaded { background: var(--sand); border-left: 4px solid var(--pine); padding: 12px 14px; }
 .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .sample { text-align: left; background: var(--sand); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; cursor: pointer; font: 14px/1.4 var(--body); color: var(--text-2); }
 .sample strong { display: block; font: 700 17px var(--display); color: var(--spruce); margin-bottom: 2px; }

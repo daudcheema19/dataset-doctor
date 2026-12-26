@@ -60,6 +60,43 @@ def number(p, sel):
     return float(p.locator(sel).text_content().rstrip("%").replace(",", ""))
 
 
+def test_opens_on_an_examined_sample_without_python(page):
+    page.locator("#result").wait_for(state="visible")
+    assert page.locator("#loaded").is_visible() and page.locator("#target").input_value() == "outcome"
+    assert "inspector_code may give the target away" in page.locator("#pane").text_content()
+    given, fixed = number(page, "#n-given"), number(page, "#n-fixed")
+    assert given - fixed > 10 and not any("/runtime/" in u for u in page.requests)
+    page.screenshot(path=SHOTS / "opening.png")
+    page.get_by_role("checkbox", name="inspector_code").uncheck()
+    page.wait_for_timeout(300)
+    settled(page)
+    assert number(page, "#n-fixed") > fixed + 5
+    page.get_by_role("checkbox", name="inspector_code").check()
+    page.wait_for_timeout(300)
+    settled(page)
+    # The saved numbers must be the ones the package works out now; if not, run scripts/make_preset.py.
+    assert (number(page, "#n-given"), number(page, "#n-fixed")) == (given, fixed)
+    assert not page.problems
+
+
+def test_opening_sample_can_be_downloaded_or_replaced(page):
+    page.locator("#result").wait_for(state="visible")
+    with page.expect_download(timeout=90_000) as d:
+        page.get_by_role("button", name="Cleaned CSV").click()
+    assert len(Path(d.value.path()).read_text().splitlines()) == 1001
+    page.get_by_role("button", name="Car ratings").click()
+    assert page.locator("#loaded").is_hidden()
+    settled(page)
+    assert page.locator("#target").input_value() == "class" and not page.problems
+
+
+def test_unreadable_file_clears_the_opening_sample(page):
+    page.locator("#result").wait_for(state="visible")
+    page.set_input_files("#file-train", dict(name="odd.csv", mimeType="text/csv", buffer=b"PK\x03\x04zzz"))
+    page.locator("#error").wait_for(state="visible", timeout=60_000)
+    assert page.locator("#setup").is_hidden() and page.locator("#result").is_hidden() and page.locator("#loaded").is_hidden()
+
+
 def test_planted_sample(page, tmp_path):
     page.get_by_role("button", name="Planted faults").click()
     settled(page)

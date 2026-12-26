@@ -33,6 +33,7 @@ exam.cleaned()["train"]
 
 ```
 uv run python scripts/build_demo.py       # fills demo/runtime (40 MB: Pyodide, wheels, this package)
+uv run python scripts/make_preset.py      # the examined sample the page opens on; needs Chromium
 uv run python -m http.server -d demo      # any static file server will do
 ```
 
