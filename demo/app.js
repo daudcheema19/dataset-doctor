@@ -326,7 +326,7 @@ function meter(bars) {
   const m = el("div", { className: "meter" });
   bars.forEach(([name, v], i) => {
     const s = svg("svg", { viewBox: "0 0 100 12", preserveAspectRatio: "none", "aria-hidden": "true" });
-    s.append(svg("rect", { width: 100, height: 12, fill: "#E2D9C6" }), svg("rect", { width: 100 * Math.max(0, Math.min(1, v)), height: 12, fill: i ? "#00845F" : "#B8741A" }));
+    s.append(svg("rect", { width: 100, height: 12, fill: "#cabd99" }), svg("rect", { width: 100 * Math.max(0, Math.min(1, v)), height: 12, fill: i ? "#00845F" : "#B8741A" }));
     m.append(el("span", { className: "name", textContent: name }), s, el("span", { textContent: Math.round(100 * v) + "%" }));
   });
   return m;
