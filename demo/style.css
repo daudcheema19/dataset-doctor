@@ -126,4 +126,4 @@ footer { padding: 28px 0 0; font-size: 14px; color: var(--text-3); }
 @media (max-width: 380px) { .samples { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) { .panel .figures, .panel .chart { transition: opacity .2s; } html { scroll-behavior: smooth; } }
 
-.home { align-self: flex-start; font: 700 17px var(--display); color: inherit; text-decoration: none; }
+.home { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; font: 700 17px var(--display); color: inherit; text-decoration: none; }
